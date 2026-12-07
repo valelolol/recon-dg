@@ -30,7 +30,7 @@ The pipeline in one pass:
 
 ## ⬇️ Download the Windows demo
 
-**[Download RECON-DG v0.1 for Windows](https://github.com/valelolol/recon-dg-published/releases/tag/v0.1)**
+**[Download RECON-DG v0.1 for Windows](https://github.com/valelolol/recon-dg/releases/tag/v0.1)**
 
 The release contains three assets:
 
@@ -107,8 +107,8 @@ Requires **Python 3.11+** and internet access (for dependencies and the
 pinned scanner tools).
 
 ```bash
-git clone https://github.com/valelolol/recon-dg-published.git
-cd recon-dg-published
+git clone https://github.com/valelolol/recon-dg.git
+cd recon-dg
 python -m pip install -r requirements.txt -r requirements-dev.txt
 python -m pip install pyinstaller pywebview   # only needed to build the .exe
 ```
