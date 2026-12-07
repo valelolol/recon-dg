@@ -312,9 +312,9 @@ def test_chat_completions_url_normalizes_both_base_url_conventions() -> None:
         "http://127.0.0.1:8080/v1/chat/completions"
     assert chat_completions_url("http://127.0.0.1:8080/v1/") == \
         "http://127.0.0.1:8080/v1/chat/completions"
-    # A llama-swap-style endpoint that returned 404 before the fix.
-    assert chat_completions_url("http://127.0.0.1:8090/v1") == \
-        "http://127.0.0.1:8090/v1/chat/completions"
+    # The exact llama-swap endpoint that returned 404 before the fix.
+    assert chat_completions_url("http://100.86.193.106:8090/v1") == \
+        "http://100.86.193.106:8090/v1/chat/completions"
 
 
 # ---------------------------------------------------------------------------

@@ -1,0 +1,88 @@
+RECON-DG bundled dashboard assets — attribution and license notes
+==================================================================
+This directory is bundled into the Windows desktop executable by the
+"windows-desktop-build.yml" workflow (--add-data "src/web/assets;src/web/assets")
+and served by src/web/server.py under /assets/ so the dashboard loads
+its fonts and background detail offline, with no CDN and no dependence
+on fonts installed on any particular machine.
+
+--- BUNDLED: UAV OSD Sans (compact labels / data readouts) -------
+
+  Files:        UAV-OSD-Sans-Mono.ttf (sha256 cdc111fe...2f5d6)
+                UAV-OSD-Mono.ttf      (sha256 dc007ad0...4f2af)
+  Designer:     Nicholas Kruse
+  Source page:  https://www.dafont.com/uav-osd-sans.font?fpp=200
+  Downloaded:   https://dl.dafont.com/dl/?f=uav_osd_sans (2026-12-07)
+  License:      DaFont listing states "100% Free" with the author note
+                "Font is free to use for personal or commercial use."
+                Author site: https://nicholaskruse.com
+  Note:         The download archive contained no license file; this
+                file records the source and license note in its place.
+
+--- BUNDLED: title display fonts (OTF) — SPARE, UNUSED -----------
+
+NOTE (2026-12-07, later the same day): the user reviewed the rendered
+dashboard and asked for the title to use the same face as the tab/label
+text ("Overview", "Remediation", ...) and for Maratype to be dropped —
+readability was not great.  --font-title is now 'UAV OSD Sans Mono'
+(identical to --font-label); the @font-face rules for both OTFs were
+removed from dashboard.html.  The files remain bundled as documented
+spares in case a display face is revisited; nothing references them.
+
+Maratype — was PRIMARY title face, now unused
+  File:         Maratype.otf (7,804 B; sha256 6ba00b86...2bba1)
+  Internal names (name table): family "Maratype", style "Regular"
+  Source page:  https://www.behance.net/gallery/227048755/MARATYPE-custom-display-font
+  Designer:     Artyom Galinov
+  Received:     2026-12-07 as a direct user-supplied attachment
+                (Maratype.otf), after the Behance source-file download
+                flow (signed, JavaScript-driven) could not be completed
+                programmatically.
+  Coverage:     166 glyphs; full A-Z, a-z, 0-9 and punctuation needed by
+                the dashboard title (only '%' absent, unused by any UI
+                string). Renders "RECON-DG — Dependency Risk Report"
+                end-to-end with no per-glyph fallback.
+  License:      Behance listing states "Personal License"; the user
+                confirmed on 2026-12-07 that the font is free to use.
+
+NuCore Condensed — was FALLBACK title face, now unused
+  File:         NuCore-Condensed.otf (7,120 B; sha256 3b0d23c6...e80a)
+                (user attachment arrived as "NuCore-Condensed-.otf";
+                trailing dash dropped for the repo filename)
+  Internal names (name table): family "NuCore Condensed", style "Regular"
+  Source page:  https://www.behance.net/gallery/227465581/NuCore-Display-Font
+                (condensed cut; see also gallery 228644699)
+  Designer:     Artyom Galinov
+  Received:     2026-12-07 as a direct user-supplied attachment.
+  Coverage:     65 glyphs — A-Z, a-z, 0-9, space and a few marks only.
+                Lacks '-', quotes, parentheses and other punctuation, so
+                it cannot render the full dashboard title.
+  License:      Behance listing states "Personal License"; the user
+                confirmed on 2026-12-07 that the font is free to use.
+
+Title-font comparison outcome (2026-12-07, superseded the same day):
+  An initial rendered comparison of "RECON-DG — Dependency Risk Report"
+  at 22.4px favored Maratype on coverage (NuCore lacks '-' and U+2014)
+  and glyph distinctiveness.  The user then reviewed the live render and
+  decided against the display-font treatment entirely: the title now uses
+  UAV OSD Sans Mono, the same face as the tabs and labels, for consistency
+  and readability.  Known cosmetic note: UAV OSD Sans Mono does not encode
+  the em dash (U+2014) in the title, so that single glyph falls back to
+  the next family in the stack.
+
+--- BUNDLED: banner image -----------------------------------------
+
+  File:         banner.jpg (596x335 JPEG; sha256 acdb65b8...ac35)
+                (received 2026-12-07 as the user-supplied abstract
+                pixel-art attachment upload_fsyc2m_n.jpg)
+  Use:          subtle masked background detail behind the header only
+                (body::before, opacity .15, hue-rotated toward the
+                violet palette, faded out before any content region);
+                never behind dense findings or forms.
+
+--- VERIFICATION ---------------------------------------------------
+
+  src/desktop/app.py _self_test asserts HTTP 200 for every bundled asset
+  (both UAV .ttf files, both title .otf files, banner.jpg) against the
+  running server, so a broken --add-data path fails the Windows CI build
+  instead of silently 404ing inside the packaged executable.

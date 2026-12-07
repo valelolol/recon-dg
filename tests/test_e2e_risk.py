@@ -14,7 +14,7 @@ here means "not verified yet".  The PHEI tests build the 3-node chain directly a
 run today.
 
 No network, no scanner binary, and no live API are involved.  Plain ``def test_...``
-functions only (no unittest classes), per the module contract.
+functions only, as the handoff asks.
 """
 from __future__ import annotations
 

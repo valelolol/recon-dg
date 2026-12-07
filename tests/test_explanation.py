@@ -483,7 +483,7 @@ def test_models_url_normalizes_both_base_url_conventions():
     assert models_url("http://127.0.0.1:8080/") == "http://127.0.0.1:8080/v1/models"
     assert models_url("http://127.0.0.1:8080/v1/") == "http://127.0.0.1:8080/v1/models"
     # The exact llama-swap convention that must not double /v1.
-    assert models_url("http://127.0.0.1:8090/v1") == "http://127.0.0.1:8090/v1/models"
+    assert models_url("http://100.86.193.106:8090/v1") == "http://100.86.193.106:8090/v1/models"
     assert "/v1/v1" not in models_url("http://127.0.0.1:8080")
     assert "/v1/v1" not in models_url("http://127.0.0.1:8080/v1")
 

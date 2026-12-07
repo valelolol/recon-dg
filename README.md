@@ -25,29 +25,29 @@ The pipeline in one pass:
    the exact package and version, apply it with a backup, rescan, and report
    what is resolved, unchanged, or regressed.
 
-> **Status:** v0.1 is an interim demo release of a student research prototype,
+> **Status:** v0.2 is an interim demo release of a student research prototype,
 > not a finished production application.
 
 ## ⬇️ Download the Windows demo
 
-**[Download RECON-DG v0.1 for Windows](https://github.com/valelolol/recon-dg/releases/tag/v0.1)**
+**[Download RECON-DG v0.2 for Windows](https://github.com/valelolol/recon-dg/releases/tag/v0.2)**
 
 The release contains three assets:
 
 | Asset | What it is |
 |---|---|
-| `recon-dg-windows-v0.1.zip` | The tested Windows executable — extract to get `RECON-DG.exe` |
+| `recon-dg-windows-v0.2.zip` | The tested Windows executable — extract to get `RECON-DG.exe` |
 | `recon-dg-example-project.zip` | A small example project with known CVEs (PyYAML 5.1, requests 2.28.0, urllib3 1.21.1) — upload this to try the full flow |
 | `SHA256SUMS.txt` | SHA-256 checksums for both ZIPs |
 
 The executable was built by GitHub Actions from the verified source revision
-(`f6669d4`, Windows CI run 47619557065) and passes an automated self-test that
+(`df5349b`, Windows CI run 47868649296) and passes an automated self-test that
 runs a real scan against both the source tree and the frozen executable.
 
 ## Try it in five minutes (Windows)
 
-1. **Download** both ZIP assets from the v0.1 release.
-2. **Extract** `recon-dg-windows-v0.1.zip` — you get `RECON-DG.exe`.
+1. **Download** both ZIP assets from the v0.2 release.
+2. **Extract** `recon-dg-windows-v0.2.zip` — you get `RECON-DG.exe`.
    (Optional: verify it first with
    `Get-FileHash .\RECON-DG.exe -Algorithm SHA256` against `SHA256SUMS.txt`.)
 3. **Launch** `RECON-DG.exe`. A dashboard window opens, bound to `127.0.0.1`
@@ -130,13 +130,14 @@ frozen executable):
 pyinstaller --onefile --windowed --name RECON-DG `
   --add-data "src/web/dashboard.html;src/web" `
   --add-data "src/desktop/resources;resources" `
+  --add-data "src/web/assets;src/web/assets" `
   --collect-all webview src/desktop/app.py
 ```
 
 Run the test suite:
 
 ```bash
-python -m pytest        # 547 passed, 7 skipped on the v0.1 tree
+python -m pytest        # 547 passed, 7 skipped on the v0.2 tree
 ```
 
 Design and contract documents: [`ARCHITECTURE.md`](ARCHITECTURE.md),

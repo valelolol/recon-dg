@@ -184,15 +184,14 @@ class TestLogPath(unittest.TestCase):
                 os.environ["LOCALAPPDATA"] = old
 
     def test_xdg_data_home_elsewhere(self):
-        xdg_home = os.path.join(tempfile.gettempdir(), "recon-dg-xdg-test")
         old = os.environ.get("XDG_DATA_HOME")
-        os.environ["XDG_DATA_HOME"] = xdg_home
+        os.environ["XDG_DATA_HOME"] = "/home/vale/.local/share"
         try:
             with mock.patch("src.desktop.config.platform.system",
                             return_value="Linux"):
                 self.assertEqual(
                     log_path(),
-                    os.path.join(xdg_home,
+                    os.path.join("/home/vale/.local/share",
                                  "recon-dg", "recon-dg.log"))
         finally:
             if old is None:

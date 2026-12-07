@@ -6,7 +6,7 @@
       "version": "5.1",
       "ecosystem": "PyPI",
       "severity": 9.8,
-      "source_file": "tests/fixtures/requirements-before.txt",
+      "source_file": "/home/vale/projects/recon-dg-workspace/tests/fixtures/requirements-before.txt",
       "advisory_ids": [
         "PYSEC-2020-176"
       ],
@@ -25,7 +25,7 @@
       "version": "5.1",
       "ecosystem": "PyPI",
       "severity": 9.8,
-      "source_file": "tests/fixtures/requirements-before.txt",
+      "source_file": "/home/vale/projects/recon-dg-workspace/tests/fixtures/requirements-before.txt",
       "advisory_ids": [
         "GHSA-3pqx-4fqf-j49f"
       ],
@@ -44,7 +44,7 @@
       "version": "5.1",
       "ecosystem": "PyPI",
       "severity": 9.8,
-      "source_file": "tests/fixtures/requirements-before.txt",
+      "source_file": "/home/vale/projects/recon-dg-workspace/tests/fixtures/requirements-before.txt",
       "advisory_ids": [
         "PYSEC-2020-96"
       ],
@@ -63,7 +63,7 @@
       "version": "5.1",
       "ecosystem": "PyPI",
       "severity": 9.8,
-      "source_file": "tests/fixtures/requirements-before.txt",
+      "source_file": "/home/vale/projects/recon-dg-workspace/tests/fixtures/requirements-before.txt",
       "advisory_ids": [
         "GHSA-6757-jp84-gxfx"
       ],
@@ -82,7 +82,7 @@
       "version": "5.1",
       "ecosystem": "PyPI",
       "severity": 9.8,
-      "source_file": "tests/fixtures/requirements-before.txt",
+      "source_file": "/home/vale/projects/recon-dg-workspace/tests/fixtures/requirements-before.txt",
       "advisory_ids": [
         "PYSEC-2021-142"
       ],
@@ -101,7 +101,7 @@
       "version": "5.1",
       "ecosystem": "PyPI",
       "severity": 9.8,
-      "source_file": "tests/fixtures/requirements-before.txt",
+      "source_file": "/home/vale/projects/recon-dg-workspace/tests/fixtures/requirements-before.txt",
       "advisory_ids": [
         "GHSA-8q59-q68h-6hv4"
       ],
@@ -120,7 +120,7 @@
       "version": "1.21.1",
       "ecosystem": "PyPI",
       "severity": 9.8,
-      "source_file": "tests/fixtures/requirements-before.txt",
+      "source_file": "/home/vale/projects/recon-dg-workspace/tests/fixtures/requirements-before.txt",
       "advisory_ids": [
         "PYSEC-2018-32"
       ],
@@ -139,7 +139,7 @@
       "version": "1.21.1",
       "ecosystem": "PyPI",
       "severity": 9.8,
-      "source_file": "tests/fixtures/requirements-before.txt",
+      "source_file": "/home/vale/projects/recon-dg-workspace/tests/fixtures/requirements-before.txt",
       "advisory_ids": [
         "GHSA-www2-v7xj-xrc6"
       ],
@@ -158,7 +158,7 @@
       "version": "5.1.0",
       "ecosystem": "PyPI",
       "severity": 9.8,
-      "source_file": "tests/fixtures/requirements-before.txt",
+      "source_file": "/home/vale/projects/recon-dg-workspace/tests/fixtures/requirements-before.txt",
       "advisory_ids": [
         "PYSEC-2020-176"
       ],
@@ -177,7 +177,7 @@
       "version": "5.1.0",
       "ecosystem": "PyPI",
       "severity": 9.8,
-      "source_file": "tests/fixtures/requirements-before.txt",
+      "source_file": "/home/vale/projects/recon-dg-workspace/tests/fixtures/requirements-before.txt",
       "advisory_ids": [
         "GHSA-3pqx-4fqf-j49f"
       ],
@@ -196,7 +196,7 @@
       "version": "5.1.0",
       "ecosystem": "PyPI",
       "severity": 9.8,
-      "source_file": "tests/fixtures/requirements-before.txt",
+      "source_file": "/home/vale/projects/recon-dg-workspace/tests/fixtures/requirements-before.txt",
       "advisory_ids": [
         "PYSEC-2020-96"
       ],
@@ -215,7 +215,7 @@
       "version": "5.1.0",
       "ecosystem": "PyPI",
       "severity": 9.8,
-      "source_file": "tests/fixtures/requirements-before.txt",
+      "source_file": "/home/vale/projects/recon-dg-workspace/tests/fixtures/requirements-before.txt",
       "advisory_ids": [
         "GHSA-6757-jp84-gxfx"
       ],
@@ -234,7 +234,7 @@
       "version": "5.1.0",
       "ecosystem": "PyPI",
       "severity": 9.8,
-      "source_file": "tests/fixtures/requirements-before.txt",
+      "source_file": "/home/vale/projects/recon-dg-workspace/tests/fixtures/requirements-before.txt",
       "advisory_ids": [
         "PYSEC-2021-142"
       ],
@@ -253,7 +253,7 @@
       "version": "5.1.0",
       "ecosystem": "PyPI",
       "severity": 9.8,
-      "source_file": "tests/fixtures/requirements-before.txt",
+      "source_file": "/home/vale/projects/recon-dg-workspace/tests/fixtures/requirements-before.txt",
       "advisory_ids": [
         "GHSA-8q59-q68h-6hv4"
       ],
@@ -272,7 +272,7 @@
       "version": "2026.7.22",
       "ecosystem": "PyPI",
       "severity": 9.1,
-      "source_file": "tests/fixtures/requirements-before.txt",
+      "source_file": "/home/vale/projects/recon-dg-workspace/tests/fixtures/requirements-before.txt",
       "advisory_ids": [
         "PYSEC-2026-4320"
       ],
@@ -290,7 +290,7 @@
       "version": "2026.7.22",
       "ecosystem": "PyPI",
       "severity": 9.1,
-      "source_file": "tests/fixtures/requirements-before.txt",
+      "source_file": "/home/vale/projects/recon-dg-workspace/tests/fixtures/requirements-before.txt",
       "advisory_ids": [
         "GHSA-6q48-6c7w-9gw2"
       ],
@@ -308,7 +308,7 @@
       "version": "2023.7.22",
       "ecosystem": "PyPI",
       "severity": 9.1,
-      "source_file": "tests/fixtures/requirements_simple.txt",
+      "source_file": "/home/vale/projects/recon-dg-workspace/tests/fixtures/requirements_simple.txt",
       "advisory_ids": [
         "PYSEC-2026-4320"
       ],
@@ -326,7 +326,7 @@
       "version": "2023.7.22",
       "ecosystem": "PyPI",
       "severity": 9.1,
-      "source_file": "tests/fixtures/requirements_simple.txt",
+      "source_file": "/home/vale/projects/recon-dg-workspace/tests/fixtures/requirements_simple.txt",
       "advisory_ids": [
         "GHSA-6q48-6c7w-9gw2"
       ],
@@ -344,7 +344,7 @@
       "version": "1.21.1",
       "ecosystem": "PyPI",
       "severity": 8.9,
-      "source_file": "tests/fixtures/requirements-before.txt",
+      "source_file": "/home/vale/projects/recon-dg-workspace/tests/fixtures/requirements-before.txt",
       "advisory_ids": [
         "PYSEC-2026-1994"
       ],
@@ -363,7 +363,7 @@
       "version": "1.21.1",
       "ecosystem": "PyPI",
       "severity": 8.9,
-      "source_file": "tests/fixtures/requirements-before.txt",
+      "source_file": "/home/vale/projects/recon-dg-workspace/tests/fixtures/requirements-before.txt",
       "advisory_ids": [
         "GHSA-2xpw-w6gg-jr37"
       ],
@@ -382,7 +382,7 @@
       "version": "1.21.1",
       "ecosystem": "PyPI",
       "severity": 8.9,
-      "source_file": "tests/fixtures/requirements-before.txt",
+      "source_file": "/home/vale/projects/recon-dg-workspace/tests/fixtures/requirements-before.txt",
       "advisory_ids": [
         "PYSEC-2026-4177"
       ],
@@ -401,7 +401,7 @@
       "version": "1.21.1",
       "ecosystem": "PyPI",
       "severity": 8.9,
-      "source_file": "tests/fixtures/requirements-before.txt",
+      "source_file": "/home/vale/projects/recon-dg-workspace/tests/fixtures/requirements-before.txt",
       "advisory_ids": [
         "GHSA-vxq7-64xx-v4gw"
       ],
@@ -420,7 +420,7 @@
       "version": "2.0.4",
       "ecosystem": "PyPI",
       "severity": 8.9,
-      "source_file": "tests/fixtures/requirements_simple.txt",
+      "source_file": "/home/vale/projects/recon-dg-workspace/tests/fixtures/requirements_simple.txt",
       "advisory_ids": [
         "PYSEC-2026-1994"
       ],
@@ -439,7 +439,7 @@
       "version": "2.0.4",
       "ecosystem": "PyPI",
       "severity": 8.9,
-      "source_file": "tests/fixtures/requirements_simple.txt",
+      "source_file": "/home/vale/projects/recon-dg-workspace/tests/fixtures/requirements_simple.txt",
       "advisory_ids": [
         "GHSA-2xpw-w6gg-jr37"
       ],
@@ -458,7 +458,7 @@
       "version": "2.0.4",
       "ecosystem": "PyPI",
       "severity": 8.9,
-      "source_file": "tests/fixtures/requirements_simple.txt",
+      "source_file": "/home/vale/projects/recon-dg-workspace/tests/fixtures/requirements_simple.txt",
       "advisory_ids": [
         "PYSEC-2026-1996"
       ],
@@ -477,7 +477,7 @@
       "version": "2.0.4",
       "ecosystem": "PyPI",
       "severity": 8.9,
-      "source_file": "tests/fixtures/requirements_simple.txt",
+      "source_file": "/home/vale/projects/recon-dg-workspace/tests/fixtures/requirements_simple.txt",
       "advisory_ids": [
         "GHSA-38jv-5279-wg99"
       ],
@@ -496,7 +496,7 @@
       "version": "2.0.4",
       "ecosystem": "PyPI",
       "severity": 8.9,
-      "source_file": "tests/fixtures/requirements_simple.txt",
+      "source_file": "/home/vale/projects/recon-dg-workspace/tests/fixtures/requirements_simple.txt",
       "advisory_ids": [
         "PYSEC-2026-1998"
       ],
@@ -515,7 +515,7 @@
       "version": "2.0.4",
       "ecosystem": "PyPI",
       "severity": 8.9,
-      "source_file": "tests/fixtures/requirements_simple.txt",
+      "source_file": "/home/vale/projects/recon-dg-workspace/tests/fixtures/requirements_simple.txt",
       "advisory_ids": [
         "GHSA-gm62-xv2j-4w53"
       ],
@@ -534,7 +534,7 @@
       "version": "2.0.4",
       "ecosystem": "PyPI",
       "severity": 8.9,
-      "source_file": "tests/fixtures/requirements_simple.txt",
+      "source_file": "/home/vale/projects/recon-dg-workspace/tests/fixtures/requirements_simple.txt",
       "advisory_ids": [
         "PYSEC-2026-4177"
       ],
@@ -553,7 +553,7 @@
       "version": "2.0.4",
       "ecosystem": "PyPI",
       "severity": 8.9,
-      "source_file": "tests/fixtures/requirements_simple.txt",
+      "source_file": "/home/vale/projects/recon-dg-workspace/tests/fixtures/requirements_simple.txt",
       "advisory_ids": [
         "GHSA-vxq7-64xx-v4gw"
       ],
@@ -572,7 +572,7 @@
       "version": "58.0.0",
       "ecosystem": "PyPI",
       "severity": 8.8,
-      "source_file": "tests/fixtures/requirements-before.txt",
+      "source_file": "/home/vale/projects/recon-dg-workspace/tests/fixtures/requirements-before.txt",
       "advisory_ids": [
         "PYSEC-2025-49"
       ],
@@ -592,7 +592,7 @@
       "version": "58.0.0",
       "ecosystem": "PyPI",
       "severity": 8.8,
-      "source_file": "tests/fixtures/requirements-before.txt",
+      "source_file": "/home/vale/projects/recon-dg-workspace/tests/fixtures/requirements-before.txt",
       "advisory_ids": [
         "GHSA-5rjg-fvgr-3xxf"
       ],
@@ -612,7 +612,7 @@
       "version": "58.0.0",
       "ecosystem": "PyPI",
       "severity": 8.8,
-      "source_file": "tests/fixtures/requirements-before.txt",
+      "source_file": "/home/vale/projects/recon-dg-workspace/tests/fixtures/requirements-before.txt",
       "advisory_ids": [
         "PYSEC-2026-1918"
       ],
@@ -632,7 +632,7 @@
       "version": "58.0.0",
       "ecosystem": "PyPI",
       "severity": 8.8,
-      "source_file": "tests/fixtures/requirements-before.txt",
+      "source_file": "/home/vale/projects/recon-dg-workspace/tests/fixtures/requirements-before.txt",
       "advisory_ids": [
         "GHSA-cx63-2mw6-8hw5"
       ],
@@ -652,7 +652,7 @@
       "version": "2.1.1",
       "ecosystem": "PyPI",
       "severity": 8.7,
-      "source_file": "tests/fixtures/requirements-before.txt",
+      "source_file": "/home/vale/projects/recon-dg-workspace/tests/fixtures/requirements-before.txt",
       "advisory_ids": [
         "PYSEC-2023-62"
       ],
@@ -671,7 +671,7 @@
       "version": "2.1.1",
       "ecosystem": "PyPI",
       "severity": 8.7,
-      "source_file": "tests/fixtures/requirements-before.txt",
+      "source_file": "/home/vale/projects/recon-dg-workspace/tests/fixtures/requirements-before.txt",
       "advisory_ids": [
         "GHSA-m2qf-hxjv-5gpq"
       ],
@@ -690,7 +690,7 @@
       "version": "58.0.0",
       "ecosystem": "PyPI",
       "severity": 8.7,
-      "source_file": "tests/fixtures/requirements-before.txt",
+      "source_file": "/home/vale/projects/recon-dg-workspace/tests/fixtures/requirements-before.txt",
       "advisory_ids": [
         "PYSEC-2022-43012"
       ],
@@ -710,7 +710,7 @@
       "version": "58.0.0",
       "ecosystem": "PyPI",
       "severity": 8.7,
-      "source_file": "tests/fixtures/requirements-before.txt",
+      "source_file": "/home/vale/projects/recon-dg-workspace/tests/fixtures/requirements-before.txt",
       "advisory_ids": [
         "GHSA-r9hx-vwmv-q579"
       ],
@@ -730,7 +730,7 @@
       "version": "1.21.1",
       "ecosystem": "PyPI",
       "severity": 8.7,
-      "source_file": "tests/fixtures/requirements-before.txt",
+      "source_file": "/home/vale/projects/recon-dg-workspace/tests/fixtures/requirements-before.txt",
       "advisory_ids": [
         "PYSEC-2019-133"
       ],
@@ -749,7 +749,7 @@
       "version": "1.21.1",
       "ecosystem": "PyPI",
       "severity": 8.7,
-      "source_file": "tests/fixtures/requirements-before.txt",
+      "source_file": "/home/vale/projects/recon-dg-workspace/tests/fixtures/requirements-before.txt",
       "advisory_ids": [
         "GHSA-mh33-7rrq-662w"
       ],
@@ -768,7 +768,7 @@
       "version": "2.0.4",
       "ecosystem": "PyPI",
       "severity": 8.2,
-      "source_file": "tests/fixtures/requirements_simple.txt",
+      "source_file": "/home/vale/projects/recon-dg-workspace/tests/fixtures/requirements_simple.txt",
       "advisory_ids": [
         "PYSEC-2026-141"
       ],
@@ -787,7 +787,7 @@
       "version": "2.0.4",
       "ecosystem": "PyPI",
       "severity": 8.2,
-      "source_file": "tests/fixtures/requirements_simple.txt",
+      "source_file": "/home/vale/projects/recon-dg-workspace/tests/fixtures/requirements_simple.txt",
       "advisory_ids": [
         "GHSA-qccp-gfcp-xxvc"
       ],
@@ -806,7 +806,7 @@
       "version": "1.21.1",
       "ecosystem": "PyPI",
       "severity": 8.1,
-      "source_file": "tests/fixtures/requirements-before.txt",
+      "source_file": "/home/vale/projects/recon-dg-workspace/tests/fixtures/requirements-before.txt",
       "advisory_ids": [
         "PYSEC-2023-192"
       ],
@@ -825,7 +825,7 @@
       "version": "1.21.1",
       "ecosystem": "PyPI",
       "severity": 8.1,
-      "source_file": "tests/fixtures/requirements-before.txt",
+      "source_file": "/home/vale/projects/recon-dg-workspace/tests/fixtures/requirements-before.txt",
       "advisory_ids": [
         "GHSA-v845-jxx5-vc9f"
       ],
@@ -844,7 +844,7 @@
       "version": "2.0.4",
       "ecosystem": "PyPI",
       "severity": 8.1,
-      "source_file": "tests/fixtures/requirements_simple.txt",
+      "source_file": "/home/vale/projects/recon-dg-workspace/tests/fixtures/requirements_simple.txt",
       "advisory_ids": [
         "PYSEC-2023-192"
       ],
@@ -863,7 +863,7 @@
       "version": "2.0.4",
       "ecosystem": "PyPI",
       "severity": 8.1,
-      "source_file": "tests/fixtures/requirements_simple.txt",
+      "source_file": "/home/vale/projects/recon-dg-workspace/tests/fixtures/requirements_simple.txt",
       "advisory_ids": [
         "GHSA-v845-jxx5-vc9f"
       ],
@@ -882,7 +882,7 @@
       "version": "2.0.4",
       "ecosystem": "PyPI",
       "severity": 7.6,
-      "source_file": "tests/fixtures/requirements_simple.txt",
+      "source_file": "/home/vale/projects/recon-dg-workspace/tests/fixtures/requirements_simple.txt",
       "advisory_ids": [
         "PYSEC-2026-4175"
       ],
@@ -901,7 +901,7 @@
       "version": "2.0.4",
       "ecosystem": "PyPI",
       "severity": 7.6,
-      "source_file": "tests/fixtures/requirements_simple.txt",
+      "source_file": "/home/vale/projects/recon-dg-workspace/tests/fixtures/requirements_simple.txt",
       "advisory_ids": [
         "GHSA-8988-9cw3-xx77"
       ],
@@ -920,7 +920,7 @@
       "version": "2023.7.22",
       "ecosystem": "PyPI",
       "severity": 7.5,
-      "source_file": "tests/fixtures/requirements_simple.txt",
+      "source_file": "/home/vale/projects/recon-dg-workspace/tests/fixtures/requirements_simple.txt",
       "advisory_ids": [
         "PYSEC-2024-230"
       ],
@@ -939,7 +939,7 @@
       "version": "2023.7.22",
       "ecosystem": "PyPI",
       "severity": 7.5,
-      "source_file": "tests/fixtures/requirements_simple.txt",
+      "source_file": "/home/vale/projects/recon-dg-workspace/tests/fixtures/requirements_simple.txt",
       "advisory_ids": [
         "GHSA-248v-346w-9cwc"
       ],
@@ -958,7 +958,7 @@
       "version": "1.21.1",
       "ecosystem": "PyPI",
       "severity": 6.9,
-      "source_file": "tests/fixtures/requirements-before.txt",
+      "source_file": "/home/vale/projects/recon-dg-workspace/tests/fixtures/requirements-before.txt",
       "advisory_ids": [
         "PYSEC-2020-148"
       ],
@@ -977,7 +977,7 @@
       "version": "1.21.1",
       "ecosystem": "PyPI",
       "severity": 6.9,
-      "source_file": "tests/fixtures/requirements-before.txt",
+      "source_file": "/home/vale/projects/recon-dg-workspace/tests/fixtures/requirements-before.txt",
       "advisory_ids": [
         "GHSA-wqvq-5m8c-6g24"
       ],
@@ -996,7 +996,7 @@
       "version": "3.9.0",
       "ecosystem": "PyPI",
       "severity": 6.9,
-      "source_file": "tests/fixtures/requirements-before.txt",
+      "source_file": "/home/vale/projects/recon-dg-workspace/tests/fixtures/requirements-before.txt",
       "advisory_ids": [
         "PYSEC-2026-215"
       ],
@@ -1015,7 +1015,7 @@
       "version": "3.9.0",
       "ecosystem": "PyPI",
       "severity": 6.9,
-      "source_file": "tests/fixtures/requirements-before.txt",
+      "source_file": "/home/vale/projects/recon-dg-workspace/tests/fixtures/requirements-before.txt",
       "advisory_ids": [
         "GHSA-65pc-fj4g-8rjx"
       ],
@@ -1034,7 +1034,7 @@
       "version": "2.28.0",
       "ecosystem": "PyPI",
       "severity": 6.1,
-      "source_file": "tests/fixtures/requirements-before.txt",
+      "source_file": "/home/vale/projects/recon-dg-workspace/tests/fixtures/requirements-before.txt",
       "advisory_ids": [
         "PYSEC-2023-74"
       ],
@@ -1053,7 +1053,7 @@
       "version": "2.28.0",
       "ecosystem": "PyPI",
       "severity": 6.1,
-      "source_file": "tests/fixtures/requirements-before.txt",
+      "source_file": "/home/vale/projects/recon-dg-workspace/tests/fixtures/requirements-before.txt",
       "advisory_ids": [
         "GHSA-j8r2-6x86-q33q"
       ],
@@ -1072,7 +1072,7 @@
       "version": "58.0.0",
       "ecosystem": "PyPI",
       "severity": 6.1,
-      "source_file": "tests/fixtures/requirements-before.txt",
+      "source_file": "/home/vale/projects/recon-dg-workspace/tests/fixtures/requirements-before.txt",
       "advisory_ids": [
         "PYSEC-2026-3447"
       ],
@@ -1092,7 +1092,7 @@
       "version": "58.0.0",
       "ecosystem": "PyPI",
       "severity": 6.1,
-      "source_file": "tests/fixtures/requirements-before.txt",
+      "source_file": "/home/vale/projects/recon-dg-workspace/tests/fixtures/requirements-before.txt",
       "advisory_ids": [
         "GHSA-h35f-9h28-mq5c"
       ],
@@ -1112,7 +1112,7 @@
       "version": "1.21.1",
       "ecosystem": "PyPI",
       "severity": 6.1,
-      "source_file": "tests/fixtures/requirements-before.txt",
+      "source_file": "/home/vale/projects/recon-dg-workspace/tests/fixtures/requirements-before.txt",
       "advisory_ids": [
         "PYSEC-2019-132"
       ],
@@ -1131,7 +1131,7 @@
       "version": "1.21.1",
       "ecosystem": "PyPI",
       "severity": 6.1,
-      "source_file": "tests/fixtures/requirements-before.txt",
+      "source_file": "/home/vale/projects/recon-dg-workspace/tests/fixtures/requirements-before.txt",
       "advisory_ids": [
         "GHSA-r64q-w8jr-g9qp"
       ],
@@ -1150,7 +1150,7 @@
       "version": "1.21.1",
       "ecosystem": "PyPI",
       "severity": 6.1,
-      "source_file": "tests/fixtures/requirements-before.txt",
+      "source_file": "/home/vale/projects/recon-dg-workspace/tests/fixtures/requirements-before.txt",
       "advisory_ids": [
         "PYSEC-2023-207"
       ],
@@ -1169,7 +1169,7 @@
       "version": "1.21.1",
       "ecosystem": "PyPI",
       "severity": 6.1,
-      "source_file": "tests/fixtures/requirements-before.txt",
+      "source_file": "/home/vale/projects/recon-dg-workspace/tests/fixtures/requirements-before.txt",
       "advisory_ids": [
         "GHSA-gwvm-45gx-3cf8"
       ],
@@ -1188,7 +1188,7 @@
       "version": "1.21.1",
       "ecosystem": "PyPI",
       "severity": 5.7,
-      "source_file": "tests/fixtures/requirements-before.txt",
+      "source_file": "/home/vale/projects/recon-dg-workspace/tests/fixtures/requirements-before.txt",
       "advisory_ids": [
         "PYSEC-2023-212"
       ],
@@ -1207,7 +1207,7 @@
       "version": "1.21.1",
       "ecosystem": "PyPI",
       "severity": 5.7,
-      "source_file": "tests/fixtures/requirements-before.txt",
+      "source_file": "/home/vale/projects/recon-dg-workspace/tests/fixtures/requirements-before.txt",
       "advisory_ids": [
         "GHSA-g4mx-q9vg-27p4"
       ],
@@ -1226,7 +1226,7 @@
       "version": "2.0.4",
       "ecosystem": "PyPI",
       "severity": 5.7,
-      "source_file": "tests/fixtures/requirements_simple.txt",
+      "source_file": "/home/vale/projects/recon-dg-workspace/tests/fixtures/requirements_simple.txt",
       "advisory_ids": [
         "PYSEC-2023-212"
       ],
@@ -1245,7 +1245,7 @@
       "version": "2.0.4",
       "ecosystem": "PyPI",
       "severity": 5.7,
-      "source_file": "tests/fixtures/requirements_simple.txt",
+      "source_file": "/home/vale/projects/recon-dg-workspace/tests/fixtures/requirements_simple.txt",
       "advisory_ids": [
         "GHSA-g4mx-q9vg-27p4"
       ],
@@ -1264,7 +1264,7 @@
       "version": "2.28.0",
       "ecosystem": "PyPI",
       "severity": 5.6,
-      "source_file": "tests/fixtures/requirements-before.txt",
+      "source_file": "/home/vale/projects/recon-dg-workspace/tests/fixtures/requirements-before.txt",
       "advisory_ids": [
         "PYSEC-2026-1873"
       ],
@@ -1283,7 +1283,7 @@
       "version": "2.28.0",
       "ecosystem": "PyPI",
       "severity": 5.6,
-      "source_file": "tests/fixtures/requirements-before.txt",
+      "source_file": "/home/vale/projects/recon-dg-workspace/tests/fixtures/requirements-before.txt",
       "advisory_ids": [
         "GHSA-9wx4-h78v-vm56"
       ],
@@ -1302,7 +1302,7 @@
       "version": "2.31.0",
       "ecosystem": "PyPI",
       "severity": 5.6,
-      "source_file": "tests/fixtures/requirements_simple.txt",
+      "source_file": "/home/vale/projects/recon-dg-workspace/tests/fixtures/requirements_simple.txt",
       "advisory_ids": [
         "PYSEC-2026-1873"
       ],
@@ -1321,7 +1321,7 @@
       "version": "2.31.0",
       "ecosystem": "PyPI",
       "severity": 5.6,
-      "source_file": "tests/fixtures/requirements_simple.txt",
+      "source_file": "/home/vale/projects/recon-dg-workspace/tests/fixtures/requirements_simple.txt",
       "advisory_ids": [
         "GHSA-9wx4-h78v-vm56"
       ],
@@ -1340,7 +1340,7 @@
       "version": "2.28.0",
       "ecosystem": "PyPI",
       "severity": 5.5,
-      "source_file": "tests/fixtures/requirements-before.txt",
+      "source_file": "/home/vale/projects/recon-dg-workspace/tests/fixtures/requirements-before.txt",
       "advisory_ids": [
         "PYSEC-2026-2275"
       ],
@@ -1359,7 +1359,7 @@
       "version": "2.28.0",
       "ecosystem": "PyPI",
       "severity": 5.5,
-      "source_file": "tests/fixtures/requirements-before.txt",
+      "source_file": "/home/vale/projects/recon-dg-workspace/tests/fixtures/requirements-before.txt",
       "advisory_ids": [
         "GHSA-gc5v-m9x4-r6x2"
       ],
@@ -1378,7 +1378,7 @@
       "version": "2.31.0",
       "ecosystem": "PyPI",
       "severity": 5.5,
-      "source_file": "tests/fixtures/requirements_simple.txt",
+      "source_file": "/home/vale/projects/recon-dg-workspace/tests/fixtures/requirements_simple.txt",
       "advisory_ids": [
         "PYSEC-2026-2275"
       ],
@@ -1397,7 +1397,7 @@
       "version": "2.31.0",
       "ecosystem": "PyPI",
       "severity": 5.5,
-      "source_file": "tests/fixtures/requirements_simple.txt",
+      "source_file": "/home/vale/projects/recon-dg-workspace/tests/fixtures/requirements_simple.txt",
       "advisory_ids": [
         "GHSA-gc5v-m9x4-r6x2"
       ],
@@ -1416,7 +1416,7 @@
       "version": "2.28.0",
       "ecosystem": "PyPI",
       "severity": 5.3,
-      "source_file": "tests/fixtures/requirements-before.txt",
+      "source_file": "/home/vale/projects/recon-dg-workspace/tests/fixtures/requirements-before.txt",
       "advisory_ids": [
         "PYSEC-2026-1872"
       ],
@@ -1435,7 +1435,7 @@
       "version": "2.28.0",
       "ecosystem": "PyPI",
       "severity": 5.3,
-      "source_file": "tests/fixtures/requirements-before.txt",
+      "source_file": "/home/vale/projects/recon-dg-workspace/tests/fixtures/requirements-before.txt",
       "advisory_ids": [
         "GHSA-9hjg-9r4m-mvj7"
       ],
@@ -1454,7 +1454,7 @@
       "version": "1.21.1",
       "ecosystem": "PyPI",
       "severity": 5.3,
-      "source_file": "tests/fixtures/requirements-before.txt",
+      "source_file": "/home/vale/projects/recon-dg-workspace/tests/fixtures/requirements-before.txt",
       "advisory_ids": [
         "PYSEC-2026-1999"
       ],
@@ -1473,7 +1473,7 @@
       "version": "1.21.1",
       "ecosystem": "PyPI",
       "severity": 5.3,
-      "source_file": "tests/fixtures/requirements-before.txt",
+      "source_file": "/home/vale/projects/recon-dg-workspace/tests/fixtures/requirements-before.txt",
       "advisory_ids": [
         "GHSA-pq67-6m6q-mj2v"
       ],
@@ -1492,7 +1492,7 @@
       "version": "2.31.0",
       "ecosystem": "PyPI",
       "severity": 5.3,
-      "source_file": "tests/fixtures/requirements_simple.txt",
+      "source_file": "/home/vale/projects/recon-dg-workspace/tests/fixtures/requirements_simple.txt",
       "advisory_ids": [
         "PYSEC-2026-1872"
       ],
@@ -1511,7 +1511,7 @@
       "version": "2.31.0",
       "ecosystem": "PyPI",
       "severity": 5.3,
-      "source_file": "tests/fixtures/requirements_simple.txt",
+      "source_file": "/home/vale/projects/recon-dg-workspace/tests/fixtures/requirements_simple.txt",
       "advisory_ids": [
         "GHSA-9hjg-9r4m-mvj7"
       ],
@@ -1530,7 +1530,7 @@
       "version": "2.0.4",
       "ecosystem": "PyPI",
       "severity": 5.3,
-      "source_file": "tests/fixtures/requirements_simple.txt",
+      "source_file": "/home/vale/projects/recon-dg-workspace/tests/fixtures/requirements_simple.txt",
       "advisory_ids": [
         "PYSEC-2026-1999"
       ],
@@ -1549,7 +1549,7 @@
       "version": "2.0.4",
       "ecosystem": "PyPI",
       "severity": 5.3,
-      "source_file": "tests/fixtures/requirements_simple.txt",
+      "source_file": "/home/vale/projects/recon-dg-workspace/tests/fixtures/requirements_simple.txt",
       "advisory_ids": [
         "GHSA-pq67-6m6q-mj2v"
       ],
@@ -1568,7 +1568,7 @@
       "version": "1.21.1",
       "ecosystem": "PyPI",
       "severity": 4.4,
-      "source_file": "tests/fixtures/requirements-before.txt",
+      "source_file": "/home/vale/projects/recon-dg-workspace/tests/fixtures/requirements-before.txt",
       "advisory_ids": [
         "PYSEC-2026-1995"
       ],
@@ -1587,7 +1587,7 @@
       "version": "1.21.1",
       "ecosystem": "PyPI",
       "severity": 4.4,
-      "source_file": "tests/fixtures/requirements-before.txt",
+      "source_file": "/home/vale/projects/recon-dg-workspace/tests/fixtures/requirements-before.txt",
       "advisory_ids": [
         "GHSA-34jh-p97f-mpxf"
       ],
@@ -1606,7 +1606,7 @@
       "version": "2.0.4",
       "ecosystem": "PyPI",
       "severity": 4.4,
-      "source_file": "tests/fixtures/requirements_simple.txt",
+      "source_file": "/home/vale/projects/recon-dg-workspace/tests/fixtures/requirements_simple.txt",
       "advisory_ids": [
         "PYSEC-2026-1995"
       ],
@@ -1625,7 +1625,7 @@
       "version": "2.0.4",
       "ecosystem": "PyPI",
       "severity": 4.4,
-      "source_file": "tests/fixtures/requirements_simple.txt",
+      "source_file": "/home/vale/projects/recon-dg-workspace/tests/fixtures/requirements_simple.txt",
       "advisory_ids": [
         "GHSA-34jh-p97f-mpxf"
       ],
@@ -1644,7 +1644,7 @@
       "version": "2.1.1",
       "ecosystem": "PyPI",
       "severity": 4.3,
-      "source_file": "tests/fixtures/requirements-before.txt",
+      "source_file": "/home/vale/projects/recon-dg-workspace/tests/fixtures/requirements-before.txt",
       "advisory_ids": [
         "PYSEC-2026-2151"
       ],
@@ -1663,7 +1663,7 @@
       "version": "2.1.1",
       "ecosystem": "PyPI",
       "severity": 4.3,
-      "source_file": "tests/fixtures/requirements-before.txt",
+      "source_file": "/home/vale/projects/recon-dg-workspace/tests/fixtures/requirements-before.txt",
       "advisory_ids": [
         "GHSA-68rp-wp8r-4726"
       ],
@@ -1682,7 +1682,7 @@
       "version": "58.0.0",
       "ecosystem": "PyPI",
       "severity": 1.0,
-      "source_file": "tests/fixtures/requirements-before.txt",
+      "source_file": "/home/vale/projects/recon-dg-workspace/tests/fixtures/requirements-before.txt",
       "advisory_ids": [
         "GHSA-xmj3-9gf7-h52w"
       ],

@@ -3,9 +3,8 @@ Integration test for NVD API client with mock data.
 Demonstrates the client functionality without network calls.
 """
 
-import os
 import sys
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, "/home/vale/workspace")
 
 from unittest.mock import patch, MagicMock
 import time
