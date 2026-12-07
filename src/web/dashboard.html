@@ -1,0 +1,1526 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RECON-DG — Dependency Risk Report</title>
+<style>
+  :root{
+    --bg:#0f1216; --card:#161b22; --edge:#2a3340; --text:#d6dbe2;
+    --muted:#8a94a3; --accent:#4da3ff; --ok:#3fb96f; --warn:#ffb52a;
+    --bad:#ff5e62; --det:#7c8b9e; --yellow:#e2c94c;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,
+    'Helvetica Neue',Arial,sans-serif;background:var(--bg);color:var(--text);
+    line-height:1.45;padding:16px}
+  h1{margin:0 0 2px;font-size:1.3rem;letter-spacing:-.01em}
+  .sub{color:var(--muted);font-size:.85rem;margin:0 0 12px}
+  .wrap{max-width:1080px;margin:0 auto}
+  /* Tabs */
+  .tabs{display:flex;gap:8px;margin-bottom:14px}
+  .tab{background:var(--card);border:1px solid var(--edge);color:var(--muted);
+    padding:6px 16px;border-radius:8px 8px 0 0;font-size:.9rem;cursor:pointer;
+    font-family:inherit}
+  .tab.active{color:var(--text);border-bottom-color:var(--edge);background:#1b222c}
+  .tabpanel{display:none}
+  .tabpanel.active{display:block}
+  /* Grids */
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:10px;margin-bottom:14px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+  @media (max-width:760px){.grid2{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--edge);border-radius:10px;
+    padding:12px 14px}
+  .card .k{color:var(--muted);font-size:.7rem;text-transform:uppercase;
+    letter-spacing:.06em;margin:0 0 4px}
+  .card .v{font-size:1.05rem;font-weight:600;word-break:break-word}
+  .card .v.muted{color:var(--muted);font-weight:400;font-size:.85rem}
+  .section{margin-bottom:14px}
+  .section h2{font-size:.95rem;margin:0 0 8px;color:var(--accent);
+    text-transform:none;letter-spacing:0}
+  .note{font-size:.85rem;color:var(--muted);margin-top:4px}
+  /* Severity badges: red=high/critical, orange=medium, yellow=low, green=clean/verified, neutral=unknown */
+  .badge{display:inline-block;padding:1px 8px;border-radius:999px;font-size:.68rem;
+    font-weight:600;letter-spacing:.04em;text-transform:uppercase;border:1px solid;
+    white-space:nowrap}
+  .badge.sev-high{color:#ff8f93;border-color:var(--bad);background:#2a1517}
+  .badge.sev-medium{color:#ffce7a;border-color:var(--warn);background:#241a0e}
+  .badge.sev-low{color:#f0dd9a;border-color:var(--yellow);background:#211d0e}
+  .badge.sev-unknown{color:var(--muted);border-color:var(--edge);background:#10151c}
+  .badge.sev-clean{color:var(--ok);border-color:var(--ok);background:#101812}
+  .badge.model{color:#7fd4ff;border-color:#2e6faa;background:#0e2333}
+  .badge.det{color:var(--det);border-color:#3a4552;background:#10151c}
+  /* Findings */
+  .finding{background:var(--card);border:1px solid var(--edge);border-radius:10px;
+    padding:12px 14px;margin-bottom:8px}
+  .finding .pkg{font-weight:700;font-size:.98rem;margin:0 0 4px}
+  .finding .meta{color:var(--muted);font-size:.85rem;margin:0 0 6px}
+  .finding .note{margin-top:3px}
+  .finding .detail{display:none;margin-top:8px;padding:10px 12px;border-radius:8px;
+    background:#10151c;border:1px solid var(--edge)}
+  .finding.open .detail{display:block}
+  .finding .toggle{color:var(--accent);font-size:.8rem;cursor:pointer;border:none;
+    background:none;padding:0;margin-top:6px;font-family:inherit}
+  /* Session / upload */
+  .session{background:var(--card);border:1px solid var(--edge);border-radius:10px;
+    padding:12px 14px;margin-bottom:14px}
+  .session .head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .session .k{color:var(--muted);font-size:.7rem;text-transform:uppercase;
+    letter-spacing:.06em}
+  .upload-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}
+  .upload-row label{font-size:.85rem;color:var(--muted);display:flex;align-items:center;gap:6px}
+  .upload-row input[type=file]{font-size:.8rem}
+  button.act{background:var(--accent);color:#06131f;border:none;border-radius:8px;
+    padding:6px 14px;font-size:.85rem;cursor:pointer;font-weight:600;font-family:inherit}
+  button.act:disabled{background:#2a3340;color:var(--muted);cursor:not-allowed}
+  button.act.ok{background:var(--ok);color:#06131f}
+  /* Agent panel */
+  .agent{background:var(--card);border:1px solid var(--edge);border-radius:10px;
+    padding:12px 14px}
+  .agent h2{margin:0 0 8px}
+  .narrative{font-size:.92rem;margin:0 0 10px}
+  .narrative h1{font-size:1.05rem;margin:0 0 6px}
+  .narrative h2{font-size:.95rem;margin:8px 0 4px}
+  .narrative h3{font-size:.9rem;margin:8px 0 4px;color:var(--accent)}
+  .narrative p{margin:0 0 6px}
+  .narrative ul{margin:0 0 6px;padding-left:18px}
+  .narrative li{margin:0 0 4px}
+  .narrative code{background:#10151c;border:1px solid var(--edge);border-radius:4px;
+    padding:1px 5px;font-size:.85em;font-family:ui-monospace,Menlo,Consolas,monospace}
+  .narrative strong{font-weight:700}
+  .evidence{list-style:none;padding:0;margin:0 0 8px}
+  .evidence li{font-size:.82rem;color:var(--muted);margin:0 0 6px;padding-left:14px;
+    position:relative}
+  .evidence li::before{content:"•";position:absolute;left:0}
+  .evidence li .tool{color:var(--text);font-weight:600}
+  /* Remediation */
+  .remed-item{background:var(--card);border:1px solid var(--edge);border-radius:10px;
+    padding:12px 14px;margin-bottom:10px}
+  .remed-item .pkg{font-weight:700;font-size:.98rem;margin:0 0 4px}
+  .remed-item .row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}
+  .remed-item .note{margin-top:3px}
+  .remed-item .detail{display:none;margin-top:8px;padding:10px 12px;border-radius:8px;
+    background:#10151c;border:1px solid var(--edge)}
+  .remed-item.open .detail{display:block}
+  .remed-item .toggle{color:var(--accent);font-size:.8rem;cursor:pointer;border:none;
+    background:none;padding:0;margin-top:6px;font-family:inherit}
+  input[type=text].approval{background:#10151c;border:1px solid var(--edge);
+    color:var(--text);border-radius:6px;padding:6px 8px;font-size:.82rem;font-family:inherit;
+    min-width:260px;flex:1}
+  /* Batch apply (multiple packages, single lock regeneration) */
+  .batch-apply{background:var(--card);border:1px solid var(--edge);border-radius:10px;
+    padding:12px 14px;margin-bottom:10px}
+  .batch-apply h3{font-size:.9rem;margin:0 0 6px;color:var(--accent)}
+  .batch-apply .note{margin-top:3px}
+  .batch-row{display:flex;align-items:center;gap:8px;margin-top:4px}
+  .batch-row input[type=checkbox]{accent-color:var(--accent)}
+  input[type=textarea].batch-approval{background:#10151c;border:1px solid var(--edge);
+    color:var(--text);border-radius:6px;padding:6px 8px;font-size:.82rem;font-family:inherit;
+    width:100%;min-height:70px;margin-top:8px}
+  /* Settings (model endpoint) */
+  .settings-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}
+  .settings-label{color:var(--muted);font-size:.85rem;min-width:130px}
+  .settings-input{background:#10151c;border:1px solid var(--edge);color:var(--text);
+    border-radius:6px;padding:6px 8px;font-size:.82rem;font-family:inherit;flex:1;min-width:220px}
+  .settings-input[type=checkbox]{flex:none;min-width:0;accent-color:var(--accent)}
+  .settings-actions{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+  .verif{background:var(--card);border:1px solid var(--edge);border-radius:10px;
+    padding:12px 14px}
+  .verif.not_run{border-color:#6b4446;background:#1b1417}
+  .verif.verified{border-color:#2e6f46;background:#101812}
+  .verif.error{border-color:#6b4446;background:#1b1417}
+  .count{display:inline-block;margin:0 6px 0 0;padding:2px 8px;border-radius:6px;
+    background:#1a2029;color:#e8ecf2;font-size:.85rem;font-weight:600}
+  .footer{margin-top:20px;color:var(--muted);font-size:.78rem;
+    border-top:1px solid var(--edge);padding-top:12px}
+  .error{color:var(--bad)}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{background:#10151c;border:1px solid var(--edge);border-radius:6px;
+    padding:2px 8px;font-size:.8rem;color:var(--muted)}
+  .chips .chip.pk{color:var(--text);background:#151c26;border-color:#2f4560}
+  .legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+  .next-action{margin-top:10px;padding:10px 12px;border:1px solid var(--edge);
+    border-left:3px solid var(--accent);border-radius:8px;font-size:.85rem;
+    color:var(--text)}
+  /* Session Q&A chat */
+  .chat-log{max-height:300px;overflow-y:auto;margin-top:8px;display:flex;
+    flex-direction:column;gap:8px}
+  .chat-log .placeholder{color:var(--muted);font-size:.85rem}
+  .chat-log .msg{border-radius:8px;padding:8px 10px;font-size:.88rem;
+    white-space:pre-wrap;word-break:break-word}
+  .chat-log .msg.user{background:#151c26;border:1px solid #2f4560;
+    align-self:flex-end;max-width:85%}
+  .chat-log .msg.assistant{background:#10151c;border:1px solid var(--edge);
+    align-self:flex-start;max-width:95%}
+  .chat-log .msg .src{color:var(--muted);font-size:.72rem;margin-top:6px;
+    border-top:1px solid var(--edge);padding-top:4px}
+  #chat-input{flex:1;min-width:220px;background:#10151c;border:1px solid var(--edge);
+    color:var(--text);border-radius:6px;padding:6px 8px;font-size:.85rem;
+    font-family:inherit}
+</style>
+</head>
+<body>
+<div class="wrap" id="app">
+  <h1>RECON-DG — Dependency Risk Report</h1>
+  <p class="sub" id="subtitle">Loading report…</p>
+
+  <nav class="tabs" id="tabs">
+    <button class="tab active" data-tab="overview">Overview</button>
+    <button class="tab" data-tab="remediation">Remediation</button>
+    <button class="tab" data-tab="settings">Settings</button>
+  </nav>
+
+  <div class="tabpanel active" id="tab-overview">
+    <section class="session" id="session">
+      <div class="head">
+        <span class="k">Session</span>
+        <span class="note" id="session-status">No project uploaded yet.</span>
+      </div>
+      <div class="upload-row" id="session-actions">
+        <label>Project ZIP <input type="file" id="zip-file" accept=".zip"></label>
+        <button class="act" id="upload-btn">Upload project</button>
+        <button class="act" id="scan-btn" disabled>Run scan</button>
+        <button class="act" id="export-btn" disabled>Export updated project</button>
+        <button class="act" id="reset">Reset session</button>
+      </div>
+      <p class="note" id="upload-status"></p>
+      <div class="next-action" id="next-action" style="display:none"></div>
+      <details class="advanced" id="advanced-upload">
+        <summary>Advanced: upload the lockfile + manifest directly</summary>
+        <div class="upload-row">
+          <label>Lockfile <input type="file" id="lockfile-file" accept=".lock,.txt,.toml"></label>
+          <label>Manifest (optional) <input type="file" id="manifest-file" accept=".toml"></label>
+          <button class="act" id="upload-advanced-btn">Upload files</button>
+        </div>
+        <p class="note">Use this path when you do not have the project as a ZIP:
+          the lockfile (uv.lock) is required for the scan; the manifest
+          (pyproject.toml) is required to apply remediation.</p>
+      </details>
+    </section>
+
+    <section class="session" id="chat-panel">
+      <div class="head">
+        <span class="k">Session Q&amp;A</span>
+        <span class="note" id="chat-status">Ask about the current session.</span>
+      </div>
+      <div class="chat-log" id="chat-log"></div>
+      <div class="upload-row">
+        <input type="text" id="chat-input" maxlength="2000"
+          placeholder="e.g. Which packages are highest risk? What would remediation change?">
+        <button class="act" id="chat-send">Ask</button>
+      </div>
+    </section>
+
+    <div class="section" id="summary"></div>
+    <div class="grid2">
+      <div id="risk-topology"></div>
+      <div id="agent-panel"></div>
+    </div>
+    <div class="section">
+      <div class="upload-row">
+        <label for="package-search">Search packages:</label>
+        <input type="search" id="package-search"
+          placeholder="Enter package name..." maxlength="100"/>
+        <label for="severity-filter">Minimum severity score:</label>
+        <select id="severity-filter">
+          <option value="all">All</option>
+          <option value="4">4.0 or higher</option>
+          <option value="7">7.0 or higher</option>
+          <option value="9">9.0 or higher</option>
+          <option value="unknown">Unknown only</option>
+        </select>
+      </div>
+    </div>
+    <div class="section" id="findings"></div>
+  </div>
+
+  <div class="tabpanel" id="tab-remediation">
+    <div class="section" id="remediation"></div>
+    <div class="section" id="verification"></div>
+  </div>
+
+  <div class="tabpanel" id="tab-settings">
+    <div class="section">
+      <h2>Model endpoint</h2>
+      <p class="note">Optional local model (OpenAI-compatible endpoint) for plain-language
+        explanations. The endpoint is shown; the API key is never displayed.
+        Checking the activation box alone changes nothing — click <strong>Save
+        settings</strong> to activate model answers. Saved settings persist
+        across restarts; no server restart is required.</p>
+      <div id="settings-panel"></div>
+    </div>
+  </div>
+
+  <div id="ai-note"></div>
+  <div class="footer" id="footer"></div>
+</div>
+<script>
+function el(tag, attrs, content) {
+  const n = document.createElement(tag);
+
+  if (Array.isArray(attrs)) {
+    for (let i = 0; i + 1 < attrs.length; i += 2) {
+      n.setAttribute(attrs[i], attrs[i + 1]);
+    }
+  } else if (attrs) {
+    for (const [k, v] of Object.entries(attrs)) {
+      n.setAttribute(k, v);
+    }
+  }
+
+  if (content !== undefined) {
+    n.textContent = content;
+  }
+
+  return n;
+}
+
+function textEl(tag, attrs, content) {
+  const n = el(tag, attrs);
+  n.textContent = content == null ? "" : String(content);
+  return n;
+}
+function badge(kind){
+  const b=el('span',['class','badge '+(kind||'det')]); b.textContent=kind; return b;
+}
+function esc(s){return s==null?'':String(s);}
+function fmtScore(v){return v==null?'—':Number(v).toFixed(2);}
+
+// Minimal, safe Markdown renderer for the agent narrative (headings, bullet
+// lists, bold/italic, inline code). HTML-escapes the source first so model
+// output can never inject markup. No external dependency: the dashboard is a
+// self-contained offline page.
+function renderMarkdown(md){
+  const escape=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+  const inline=s=>s
+    .replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>')
+    .replace(/`([^`]+)`/g,'<code>$1</code>')
+    .replace(/\*([^*\n]+)\*/g,'<em>$1</em>');
+  const lines=String(md||'').split(/\r?\n/);
+  let html='';
+  let inList=false;
+  lines.forEach(line=>{
+    const trimmed=line.trim();
+    if(trimmed===''){
+      if(inList){ html+='</ul>'; inList=false; }
+      return;
+    }
+    const h=trimmed.match(/^(#{1,6})\s+(.*)$/);
+    if(h){
+      if(inList){ html+='</ul>'; inList=false; }
+      html+='<h'+h[1].length+'>'+inline(escape(h[2]))+'</h'+h[1].length+'>';
+      return;
+    }
+    const li=trimmed.match(/^[-*+]\s+(.*)$/);
+    if(li){
+      if(!inList){ html+='<ul>'; inList=true; }
+      html+='<li>'+inline(escape(li[1]))+'</li>';
+      return;
+    }
+    if(inList){ html+='</ul>'; inList=false; }
+    html+='<p>'+inline(escape(trimmed))+'</p>';
+  });
+  if(inList) html+='</ul>';
+  return html;
+}
+
+// Severity label: mirrors src/web/osv_normalizer.severity_label (9.0/7.0/4.0).
+// null / missing score -> "unknown" (never fabricated).
+function severityLabel(score){
+  if(score==null || score===undefined || !Number.isFinite(Number(score))) return 'unknown';
+  const s=Number(score);
+  if(s>=9.0) return 'critical';
+  if(s>=7.0) return 'high';
+  if(s>=4.0) return 'medium';
+  return 'low';
+}
+// Color semantics: red=high/critical, orange=medium, yellow=low, green=clean/verified, neutral=unknown.
+function severityColor(label){
+  if(label==='critical'||label==='high') return 'sev-high';
+  if(label==='medium') return 'sev-medium';
+  if(label==='low') return 'sev-low';
+  if(label==='clean') return 'sev-clean';
+  return 'sev-unknown';
+}
+
+let report=null;
+let searchTerm = "";
+let severityFilter = "all";
+let session = null;          // POST /snapshot response
+let agentReport = null;
+let applied = {};            // package -> {applied, target, diff, status}
+let modelConfig = null;      // GET /model response (booleans only)
+
+document.getElementById("severity-filter")
+  .addEventListener("change", function () {
+    severityFilter = this.value;
+    if (report) {
+      render();
+    }
+  });
+
+document.getElementById("package-search")
+  .addEventListener("input", function () {
+    searchTerm = this.value.trim().toLowerCase();
+    if (report) {
+      render();
+    }
+  });
+
+// Tab switching
+document.getElementById("tabs").addEventListener("click", function (e) {
+  const btn = e.target.closest("[data-tab]");
+  if (!btn) return;
+  const tab = btn.getAttribute("data-tab");
+  document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+  btn.classList.add("active");
+  document.getElementById("tab-overview").classList.toggle("active", tab === "overview");
+  document.getElementById("tab-remediation").classList.toggle("active", tab === "remediation");
+  document.getElementById("tab-settings").classList.toggle("active", tab === "settings");
+});
+
+function render(){
+  const app=document.getElementById('app');
+  const summary=document.getElementById('summary');
+  const topo=document.getElementById('risk-topology');
+  const fsec=document.getElementById('findings');
+  const sub=document.getElementById('subtitle');
+  // Normalize a null report (e.g. after Reset) so the render helpers never
+  // dereference it; the blank-state branch below handles the empty case.
+  if(!report) report={};
+  // Blank state (no scan yet, or report cleared by Reset): keep the static
+  // session UI intact and show a clean "nothing scanned yet" state in the
+  // dynamic areas. Do NOT wipe the whole app (that would destroy the session
+  // controls on Reset).
+  if(!report || !Object.keys(report).length){
+    sub.textContent='No scan yet — upload a project ZIP and run a scan to begin.';
+    summary.innerHTML='';
+    topo.innerHTML='';
+    fsec.innerHTML='';
+    fsec.appendChild(textEl('h2',null,'Findings (0)'));
+    fsec.appendChild(textEl('p',['class','note'],'No findings yet. Upload a project ZIP, then run a scan to populate this section.'));
+    renderRemediation();
+    renderVerification();
+    renderAgent();
+    renderSession();
+    return;
+  }
+  if(!Array.isArray(report.findings)) report.findings=[];
+  const src=report.source_path||'';
+  const mode=report.scan_mode||'';
+  // Turn counts live on the agent report, not the scan report; when the report
+  // carries no turn data, show nothing rather than a fabricated "0/0".
+  const turns=report.turns_used!=null
+    ? `${report.turns_used}/${report.max_turns||0} turns · ` : '';
+  sub.textContent=`source: ${src||'(unnamed)'} · ${mode||'unknown mode'} · `
+    +`${turns}`
+    +`${report.used_llm?'LLM supplied (may still fall back to deterministic policy)':'no LLM supplied'}`;
+  if(report.error){
+    sub.replaceChildren(textEl('span',['class','error'],
+      'Report could not be loaded: '+report.error+'. No findings are shown.'));
+  }
+
+  // Summary cards
+  const sum=document.getElementById('summary'); sum.innerHTML='';
+  const risk=report.risk||{};
+  const riskStatus=risk.status||'unknown';
+  // Topology is only treated as known when the report carries a real score;
+  // a missing/unknown risk block must never be presented as a known topology.
+  const topoKnown=riskStatus!=='unavailable' && risk.score!=null;
+  const phei=report.phei||{};
+  const systemic=report.systemic_risk||{};
+  const pheiText=phei.score==null?
+    (phei.status==='unavailable'?'unavailable':'unreported')
+    :fmtScore(phei.score);
+  const sysText=systemic.score==null?
+    (systemic.status==='unavailable'?'unavailable':'unreported')
+    :fmtScore(systemic.score);
+  const cards=[
+    ['Findings', String(report.findings_count||report.findings.length||0), false],
+    ['High severity', String(report.high_severity_count||0), false],
+    ['PHEI (topology-only)', pheiText, pheiText==='unavailable'],
+    ['Systemic risk', sysText, sysText==='unavailable'],
+    ['Severity threshold', report.severity_threshold?fmtScore(report.severity_threshold):'—', false],
+  ];
+  const g=el('div',['class','grid']);
+  cards.forEach(([k,v,unavailable],i)=>{
+    const c=el('div',['class','card']);
+    if(i===2 && !topoKnown) c.style.borderColor='#4a3a3f';
+    if(i===3 && unavailable) c.style.borderColor='#4a3a3f';
+    c.appendChild(textEl('div',['class','k'],k));
+    c.appendChild(textEl('div',['class','v '+(unavailable?'muted':'')], v));
+    g.appendChild(c);
+  });
+  sum.appendChild(g);
+  const rn=el('div',['class','note']);
+  rn.textContent=(risk.message||'')+(riskScoreMsg(risk));
+  sum.appendChild(rn);
+
+  // Topology + risk (compact, in left column)
+  const top=document.getElementById('risk-topology'); top.innerHTML='';
+  top.appendChild(textEl('h2',null,'Risk & topology'));
+  const topoData=report.topology||{};
+  if(topoData.status==='known'){
+    const stats=el('div',['class','note']);
+    stats.textContent='known topology: '+topoData.node_count+' nodes, '+topoData.edge_count+' edges';
+    top.appendChild(stats);
+    const edges=el('div',['class','chips']);
+    (topoData.edges||[]).forEach(e=>{
+      const s=Array.isArray(e.source)?e.source.join('@'):e.source;
+      const t=Array.isArray(e.target)?e.target.join('@'):e.target;
+      edges.appendChild(textEl('span',['class','chip edge'],s+' -> '+t));
+    });
+    top.appendChild(edges);
+  }
+  const pkgs=new Set((report.findings||[]).map(f=>f.package_name+'@'+f.version));
+  const chips=el('div',['class','chips']);
+  pkgs.forEach(p=>chips.appendChild(textEl('span',['class','chip pk'],p)));
+  top.appendChild(chips);
+  const tnote=el('div',['class','note']);
+  if(!topoKnown){
+    tnote.textContent='No dependency relationships were reported (inventory-only input). '+
+      'No score is fabricated; PHEI requires a known topology.';
+  } else {
+    tnote.textContent='Risk scoring uses the known dependency topology '+
+      '(PHEI path-max). Per-finding findings are shown below.';
+  }
+  top.appendChild(tnote);
+
+  // Findings (grouped by severity; every finding is rendered)
+  renderFindings();
+  const findingsHeading=textEl('h2',null,'Findings ('+(report.findings||[]).length+')');
+  fsec.insertBefore(findingsHeading, fsec.firstChild);
+
+  renderRemediation();
+  renderVerification();
+  renderAgent();
+  renderSession();
+}
+function riskScoreMsg(risk){
+  return risk.score!=null? (' (score '+risk.score+')'):'';
+}
+
+// Grouped, complete findings list. Every finding is rendered (no per-group cap);
+// the search and severity filters only narrow what is shown. Findings are
+// grouped by plain-language severity label (critical/high/medium/low/unknown).
+function renderFindings(){
+  const fsec=document.getElementById('findings');
+  fsec.innerHTML='';
+  const all=report.findings||[];
+  const filtered=all.filter(f=>{
+    const packageName=String(f.package_name||'').toLowerCase();
+    if(searchTerm && !packageName.includes(searchTerm)) return false;
+    const score=f.severity_score;
+    if(severityFilter==='unknown'){
+      if(score!==null && score!==undefined) return false;
+    } else if(severityFilter!=='all'){
+      if(score===null || score===undefined ||
+         !Number.isFinite(Number(score)) || Number(score)<Number(severityFilter)) return false;
+    }
+    return true;
+  });
+  const order=['critical','high','medium','low','unknown'];
+  const groups={};
+  filtered.forEach((f,idx)=>{
+    const label=severityLabel(f.severity_score);
+    (groups[label]=groups[label]||[]).push({f: f, idx: idx});
+  });
+  if(filtered.length===0){
+    fsec.appendChild(textEl('p',['class','note'],
+      (searchTerm || severityFilter!=='all')
+        ? 'No findings match the current search/filter.'
+        : 'No findings in this report.'));
+    return;
+  }
+  order.forEach(label=>{
+    const items=groups[label];
+    if(!items || !items.length) return;
+    const group=el('div',['class','finding-group']);
+    const header=el('div',['class','finding-group-head']);
+    header.appendChild(badge(label));
+    header.appendChild(textEl('span',['class','note'],'('+(items.length)+')'));
+    group.appendChild(header);
+    items.forEach(({f, idx})=>{
+      group.appendChild(renderFindingCard(f, idx));
+    });
+    fsec.appendChild(group);
+  });
+}
+
+// One finding card: package/version, meta, severity badge, CVSS/vector, and an
+// expandable detail section (fixed versions + explanation) with a toggle that
+// updates its own label on every click.
+function renderFindingCard(f, idx){
+  const c=el('div',['class','finding']);
+  c.appendChild(textEl('div',['class','pkg'],
+    f.package_name+'@'+f.version));
+  const meta=el('div',['class','meta']);
+  const adv=f.vulnerability_id||'';
+  const mparts=[];
+  mparts.push(adv+(f.aliases&&f.aliases.length?' ('+f.aliases.join(', ')+')':''));
+  mparts.push(f.ecosystem?'('+f.ecosystem+')':'');
+  if(f.published) mparts.push('published '+f.published);
+  if(f.vulnerability_spec) mparts.push('affected '+f.vulnerability_spec);
+  meta.textContent=mparts.join(' · ');
+  c.appendChild(meta);
+  // severity badge (plain-language label; never fabricates a number)
+  const sevLabel=severityLabel(f.severity_score);
+  const sevBadge=el('span',['class','badge '+severityColor(sevLabel)]);
+  sevBadge.textContent=sevLabel;
+  c.appendChild(sevBadge);
+  if(f.severity_score!=null){
+    c.appendChild(textEl('div',['class','note'],'CVSS '+fmtScore(f.severity_score)));
+  } else {
+    c.appendChild(textEl('div',['class','note'],'no numeric CVSS score reported (severity unspecified)'));
+  }
+  if(f.severity_vector) c.appendChild(textEl('div',['class','note'],'vector: '+f.severity_vector));
+  // expanded technical details (revealed on demand)
+  const detail=el('div',['class','detail']);
+  if(f.fixed_versions&&f.fixed_versions.length){
+    detail.appendChild(textEl('div',['class','note'],
+      'scanner-provided fixed versions: '+f.fixed_versions.join(', ')));
+  }
+  const expl=(report.ai_explanations||[])[idx]||{};
+  const box=el('div',['class','explanation '+(expl.source==='model'?'':'det')]);
+  box.appendChild(textEl('span',['class','lbl','note'],
+    expl.source==='model'?'AI (local model):':'deterministic fallback:'));
+  const t=el('span');
+  t.textContent=expl.text||'';
+  box.appendChild(t);
+  detail.appendChild(box);
+  c.appendChild(detail);
+  const toggle=el('button',['class','toggle'],'show details');
+  toggle.addEventListener('click',()=>{
+    c.classList.toggle('open');
+    toggle.textContent=c.classList.contains('open')?'hide details':'show details';
+  });
+  c.appendChild(toggle);
+  return c;
+}
+
+function renderRemediation(){
+  const rsec=document.getElementById('remediation'); rsec.innerHTML='';
+  const remediation=report.remediation||null;
+  let plan=remediation&&remediation.plan?remediation.plan:null;
+  // Feature 1: the retained session history. After apply+verify the report
+  // is the AFTER-scan report; the ORIGINAL plan, the applied package/version
+  // bumps and the verification result survive in ``remediation.history``.
+  // The plan is never rebuilt from the after-scan report.
+  const history=remediation&&remediation.history?remediation.history:null;
+  if(history&&history.plan) plan=history.plan;
+  const packages=plan&&Array.isArray(plan.packages)?plan.packages:[];
+  // Feature 1: packages already applied this session. The set is built from
+  // the retained server history (survives a re-scan and a page reload)
+  // merged with this page's own apply results. Applied packages are marked
+  // and not offered for re-application; the rest stay actionable.
+  const appliedSet=new Map();
+  if(history&&Array.isArray(history.applied)){
+    history.applied.forEach(a=>appliedSet.set(String(a.package_name).toLowerCase(),a));
+  }
+  Object.keys(applied).forEach(k=>appliedSet.set(k.toLowerCase(),applied[k]));
+  if(!packages.length){
+    rsec.appendChild(textEl('p',['class','note'],
+      'No remediation plan in this report ' +
+      '(no findings, or no baseline plan produced).'));
+    return;
+  }
+  rsec.appendChild(textEl('h2',null,'Remediation plan'));
+  // The plan is package-level (new planner): one entry per package, carrying the
+  // installed (current) version and the proposed target. Per-advisory detail is
+  // aggregated from plan.items for the expandable evidence.
+  const itemsByPkg=new Map();
+  (plan.items||[]).forEach(it=>{
+    if(!itemsByPkg.has(it.package_name)) itemsByPkg.set(it.package_name,[]);
+    itemsByPkg.get(it.package_name).push(it);
+  });
+  packages.forEach(p=>{
+    const name=p.package_name;
+    const target=p.target_version;
+    const c=el('div',['class','remed-item']);
+    c.appendChild(textEl('div',['class','pkg'],
+      name+' @ '+(p.installed_version||'unknown')+' → '+(target||'no stable target')));
+    c.appendChild(textEl('div',['class','note'],'advisories addressed: '+(p.affected_count||0)));
+    c.appendChild(textEl('div',['class','note'],'rationale: '+(p.recommended_action||'')));
+    // Expandable technical evidence: per-advisory scanner detail (never invented).
+    const items=itemsByPkg.get(name)||[];
+    if(items.length){
+      const detail=el('div',['class','detail']);
+      items.forEach(it=>{
+        detail.appendChild(textEl('div',['class','note'],
+          (it.vulnerability_id||'?')+' — affected '+(it.affected_range||'unspecified')+
+          (it.fixed_versions&&it.fixed_versions.length?' — fixed in '+it.fixed_versions.join(', '):'')));
+      });
+      c.appendChild(detail);
+      const toggle=el('button',['class','toggle'],'show evidence');
+      toggle.addEventListener('click',()=>{
+        c.classList.toggle('open');
+        toggle.textContent=c.classList.contains('open')?'hide evidence':'show evidence';
+      });
+      c.appendChild(toggle);
+    }
+    // Interactive remediation (session mode only). A package already
+    // applied this session is marked and not offered for re-application —
+    // the server also rejects a second apply (400), so UI and API stay
+    // consistent after a re-scan.
+    const appliedRec=appliedSet.get(name.toLowerCase())||null;
+    if(session && session.has_scan){
+      if(appliedRec){
+        c.appendChild(textEl('div',['class','note'],
+          '✓ applied this session: '+(appliedRec.installed_version||p.installed_version||'?')+
+          ' → '+(appliedRec.target_version||'')));
+      }else{
+        const actions=el('div',['class','remed-actions']);
+        c.appendChild(actions);
+        renderRemediationActions(actions, name);
+      }
+    }
+    rsec.appendChild(c);
+  });
+  // Batch apply (session mode only): for interdependent packages that cannot
+  // be bumped individually (e.g. requests + urllib3), select the packages to
+  // update together and regenerate the lockfile once.
+  if(session && session.has_scan){
+    renderBatchApply(packages, rsec, appliedSet);
+  }
+  // Feature 1: the retained session history — applied package/version bumps
+  // and the latest verification result, kept for the whole session (never
+  // erased by a re-scan; cleared only by Reset or a different upload).
+  if(history && (Array.isArray(history.applied) && history.applied.length || history.verification)){
+    const hsec=el('div',['class','session-history']);
+    hsec.appendChild(textEl('h2',null,'Session history'));
+    if(Array.isArray(history.applied) && history.applied.length){
+      hsec.appendChild(textEl('div',['class','note'],'Applied changes (this session):'));
+      history.applied.forEach(a=>{
+        hsec.appendChild(textEl('div',['class','note'],
+          '· '+a.package_name+': '+(a.installed_version||'?')+' → '+(a.target_version||'?')+
+          ' (applied '+(a.applied_at||'')+')'));
+      });
+    }
+    const v=history.verification;
+    if(v){
+      const vrow=el('div',['class','note']);
+      vrow.textContent='Latest verification: '+esc(v.status||'unknown')+
+        ' · findings '+(v.findings_before==null?'?':v.findings_before)+
+        ' → '+(v.findings_after==null?'?':v.findings_after)+
+        ' ('+(v.verified_at||'')+')';
+      hsec.appendChild(vrow);
+    }
+    rsec.appendChild(hsec);
+  }
+}
+
+function renderRemediationActions(actions, package, items){
+  // Fetch the bounded proposal for this package, then show approval/apply/verify.
+  const statusEl=textEl('div',['class','note'],'proposing…');
+  actions.appendChild(statusEl);
+  post('/propose', {package: package}).then(res=>{
+    const proposal=res.proposal;
+    if(!proposal){
+      statusEl.textContent='no bounded remediation for this package (no clean scanner-provided fixed version).';
+      return;
+    }
+    actions.innerHTML='';
+    actions.appendChild(textEl('div',['class','pkg'],package+'@'+proposal.installed_version));
+    actions.appendChild(textEl('div',['class','note'],'affected: '+proposal.advisories.map(a=>a.vulnerability_id).join(', ')));
+    actions.appendChild(textEl('div',['class','note'],'target version: '+proposal.target_version));
+    const row=el('div',['class','row']);
+    // "Approve and apply": the explicit user confirmation (approve=true). The
+    // server still checks the target version against its proposal, so the
+    // button is not the only gate. The approval text is no longer typed by hand.
+    const approveBtn=el('button',['class','act ok'],'Approve and apply');
+    row.appendChild(approveBtn);
+    actions.appendChild(row);
+    const status=el('div',['class','note']);
+    actions.appendChild(status);
+    approveBtn.addEventListener('click',()=>{
+      approveBtn.disabled=true;
+      status.textContent='applying…';
+      const stopPoll=startProgressPoll(status);
+      post('/apply',{package:package,target_version:proposal.target_version,approve:true})
+        .then(res=>{
+          applied[package]={status:res.status,target:proposal.target_version,diff:res.diff};
+          status.textContent='applied. lockfile regenerated: '+(res.lockfile_regenerated?'yes':'no').toLowerCase();
+          verifyPending=true; renderVerificationPending();
+          const verifyBtn=el('button',['class','act ok'],'Verify');
+          row.appendChild(verifyBtn);
+          verifyBtn.addEventListener('click',()=>{
+            verifyBtn.disabled=true;
+            verifyPending=false;
+            const vStatus=el('div',['class','note']);
+            row.appendChild(vStatus);
+            const stopVerifyPoll=startProgressPoll(vStatus);
+            post('/verify',{})
+              .then(vres=>{
+                stopVerifyPoll();
+                report=vres;
+                const vstatus=(vres.remediation&&vres.remediation.verification)?vres.remediation.verification.status:'';
+                showNextAction(vstatus==='verified'
+                  ? 'Export the updated project, or reset for a new project.'
+                  : 'Review the remaining findings, apply more fixes, or reset.');
+                render();
+              })
+              .catch(e=>{ stopVerifyPoll(); vStatus.textContent='verify failed: '+e.message; renderVerificationError(e.message); verifyBtn.disabled=false; });
+          });
+          stopPoll();
+          showNextAction('Verify the changes.');
+        })
+        .catch(e=>{ stopPoll(); status.textContent='apply failed: '+e.message; approveBtn.disabled=false; });
+    });
+  }).catch(e=>{ statusEl.textContent='could not propose: '+e.message; });
+}
+
+function renderBatchApply(packages, section, appliedSet){
+  const wrap=textEl('div',['class','batch-apply']);
+  wrap.appendChild(textEl('h3',null,'Apply selected packages (single lock regeneration)'));
+  wrap.appendChild(textEl('div',['class','note'],
+    'Some packages cannot be bumped individually (cross-version constraints, e.g. requests + urllib3). '
+    +('Select the packages to update together — all pins change and the lockfile is regenerated once.')));
+  const checks=[];
+  let appliedCount=0;
+  packages.forEach(p=>{
+    if(!p.target_version) return;
+    const row=el('div',['class','batch-row']);
+    // Feature 1: already-applied packages are shown but not re-applied —
+    // the server rejects a second apply (400), so keep the UI consistent.
+    if(appliedSet&&appliedSet.has(String(p.package_name).toLowerCase())){
+      appliedCount++;
+      row.appendChild(textEl('span',['class','note'],
+        '✓ '+p.package_name+' @ '+(p.installed_version||'unknown')+' — already applied this session'));
+      wrap.appendChild(row);
+      return;
+    }
+    const cb=textEl('input',['class','batch-check']);
+    cb.setAttribute('type','checkbox');
+    row.appendChild(cb);
+    row.appendChild(textEl('span',['class','note'],
+      p.package_name+' @ '+(p.installed_version||'unknown')+' → '+p.target_version+
+      ' ('+(p.affected_count||0)+' advisories)'));
+    wrap.appendChild(row);
+    checks.push({name:p.package_name, target:p.target_version, cb});
+  });
+  if(!checks.length){
+    wrap.appendChild(textEl('p',['class','note'],
+      appliedCount?'All planned packages are already applied this session.'
+                  :'No packages with a stable target.'));
+    section.appendChild(wrap);
+    return;
+  }
+  const applyBtn=el('button',['class','act ok'],'Approve and apply selected');
+  applyBtn.disabled=true;
+  wrap.appendChild(applyBtn);
+  const status=textEl('div',['class','note']);
+  wrap.appendChild(status);
+  const refresh=()=>{
+    const selected=checks.filter(c=>c.cb.checked);
+    applyBtn.disabled=selected.length===0;
+  };
+  checks.forEach(c=>c.cb.addEventListener('change',refresh));
+  refresh();
+  applyBtn.addEventListener('click',()=>{
+    applyBtn.disabled=true;
+    const selected=checks.filter(c=>c.cb.checked);
+    status.textContent='applying…';
+    const stopPoll=startProgressPoll(status);
+    post('/apply',{packages:selected.map(c=>c.name),approve:true})
+      .then(res=>{
+        selected.forEach(c=>{ applied[c.name]={status:res.status,target:c.target,diff:res.diff}; });
+        status.textContent='applied. lockfile regenerated: '+(res.lockfile_regenerated?'yes':'no').toLowerCase();
+        verifyPending=true; renderVerificationPending();
+        const verifyBtn=el('button',['class','act ok'],'Verify');
+        applyBtn.parentNode.insertBefore(verifyBtn, applyBtn);
+        // The button must be clickable immediately after a successful apply:
+        // it used to be created disabled here, so its click handler could
+        // never fire and the after-scan panel stayed at "not_run" forever.
+        const vStatus=el('div',['class','note']);
+        wrap.appendChild(vStatus);
+        verifyBtn.addEventListener('click',()=>{
+          verifyBtn.disabled=true;
+          verifyPending=false;
+          const stopVerifyPoll=startProgressPoll(vStatus);
+          post('/verify',{})
+            .then(vres=>{
+              stopVerifyPoll();
+              report=vres;
+              const vstatus=(vres.remediation&&vres.remediation.verification)?vres.remediation.verification.status:'';
+              showNextAction(vstatus==='verified'
+                ? 'Reset for a new project.'
+                : 'Review the remaining findings, apply more fixes, or reset.');
+              render();
+            })
+            .catch(e=>{ stopVerifyPoll(); vStatus.textContent='verify failed: '+e.message; renderVerificationError(e.message); verifyBtn.disabled=false; });
+        });
+        stopPoll();
+        showNextAction('Verify the changes.');
+        applyBtn.remove();
+      })
+      .catch(e=>{ stopPoll(); status.textContent='apply failed: '+e.message; applyBtn.disabled=false; });
+  });
+  section.appendChild(wrap);
+}
+
+// After a successful apply, lockfile regeneration proves nothing about which
+// findings are resolved until an after-scan runs. Show an explicit pending
+// state instead of leaving the stale baseline "not_run" card, which reads as
+// if verification had been skipped or was broken. The flag is cleared when
+// Verify runs, when a new scan replaces the baseline, or on reset.
+let verifyPending=false;
+function renderVerificationPending(){
+  const vsec=document.getElementById('verification'); vsec.innerHTML='';
+  vsec.appendChild(textEl('h2',null,'After-scan verification'));
+  const card=el('div',['class','verif','not_run']);
+  card.appendChild(el('div',['class','note'],
+    'status: pending — changes applied, after-scan not run yet'));
+  card.appendChild(textEl('div',['class','note'],
+    'Lockfile regeneration alone does not prove any finding is resolved. ' +
+    'Click Verify to re-scan the project and compare before/after findings.'));
+  vsec.appendChild(card);
+}
+
+// Show a verification error in the main "After-scan verification" section so a
+// failed verify never leaves the panel showing the stale baseline "not_run"
+// status — the user sees exactly why verification could not be completed.
+function renderVerificationError(msg){
+  const vsec=document.getElementById('verification');
+  vsec.innerHTML='';
+  vsec.appendChild(textEl('h2',null,'After-scan verification'));
+  const card=el('div',['class','verif','not_run']);
+  card.appendChild(textEl('div',['class','note error'],
+    'Verification could not be completed: '+msg));
+  card.appendChild(textEl('div',['class','note'],
+    'The report above still reflects the baseline (pre-fix) scan. ' +
+    'Re-run verify or reset the session.'));
+  vsec.appendChild(card);
+}
+
+function renderVerification(){
+  if(verifyPending){ renderVerificationPending(); return; }
+  const vsec=document.getElementById('verification'); vsec.innerHTML='';
+  const remediation=report.remediation||null;
+  if(remediation&&remediation.verification){
+    vsec.appendChild(textEl('h2',null,'After-scan verification'));
+    const v=remediation.verification;
+    const status=v.status||'unknown';
+    const card=el('div',['class','verif '+(status==='verified'?'verified':'not_run')]);
+    card.appendChild(el('div',['class','note'],'status: '+status));
+    // Before/after findings context (totals from the retained verification
+    // record, backfilled by the server onto this object).
+    if(v.findings_before!=null && v.findings_after!=null){
+      const delta=v.findings_after-v.findings_before;
+      card.appendChild(textEl('div',['class','note'],
+        'Findings: '+v.findings_before+' → '+v.findings_after+
+        ' ('+(delta>0?('+'+delta):delta)+' total)'));
+    }
+    if(status==='verified'){
+      card.appendChild(textEl('div',null,'resolution claimed: true — verified against a user-supplied after scan.'));
+      const s=v.summary||{};
+      const cnt=(label,val)=>{const d=el('div',['class','count']); d.textContent=label+' '+val; return d;};
+      const row=el('div',['class','note']);
+      row.appendChild(cnt('new', s.new_count||0));
+      row.appendChild(cnt('resolved', s.resolved_count||0));
+      row.appendChild(cnt('unchanged', s.unchanged_count||0));
+      row.appendChild(cnt('regressed', s.regression_count||0));
+      card.appendChild(row);
+    } else { // not_run (or unknown)
+      const msg=v.reason||'Verification was not run and no resolution claim is made.';
+      card.appendChild(textEl('div',['class','note'],
+        'No after scan was supplied (or it was unusable). '+msg));
+      const s=v.summary||{};
+      const counts=['new','resolved','unchanged','regressed'].map(x=>x+' '+(s[x]||0));
+      card.appendChild(textEl('div',['class','note'],'counts: '+counts.join(', ')));
+    }
+    vsec.appendChild(card);
+  } else {
+    vsec.appendChild(textEl('p',['class','note'],
+      'No after-scan verification ' +
+      '(after_scan_report was not supplied for this report).'));
+  }
+}
+
+// Local model endpoint status (from /model; booleans only — the endpoint URL
+// and API key are never rendered). Makes missing configuration visible
+// instead of silently falling back to deterministic text.
+function modelNoteText(){
+  if(!modelConfig) return null;
+  if(modelConfig.model_active){
+    let note='Model endpoint: active ('+(modelConfig.base_url||'endpoint')+' · '+(modelConfig.model||'model')+'). The model supplies explanations, with a deterministic fallback per finding.';
+    if(modelConfig.report_explanations==='pending'){
+      note+=' The sample report is served deterministically while its model explanations generate in the background — reload the page when they are ready.';
+    } else if(modelConfig.report_explanations==='failed'){
+      note+=' Background model explanations for the sample report failed; it is served deterministically.';
+    }
+    return note;
+  }
+  if(modelConfig.use_model){
+    return 'Model endpoint: requested but not configured. Set the endpoint URL in the Settings tab (the API key is optional for local endpoints; or uncheck "Use local model"). Explanations use the deterministic fallback.';
+  }
+  return 'Model endpoint: not enabled (deterministic, scanner-grounded explanations). Enable a local model from the Settings tab.';
+}
+
+function renderSettings(){
+  const panel=document.getElementById('settings-panel');
+  panel.innerHTML='';
+  const cfg=modelConfig||{};
+  const row=(labelText, input)=>{
+    const r=el('div',['class','settings-row']);
+    r.appendChild(textEl('label',['class','settings-label'],labelText));
+    r.appendChild(input);
+    panel.appendChild(r);
+    return r;
+  };
+  const baseInput=textEl('input',null,'');
+  baseInput.setAttribute('type','text');
+  baseInput.setAttribute('class','settings-input');
+  baseInput.setAttribute('placeholder','e.g. http://127.0.0.1:8080 or http://127.0.0.1:8080/v1');
+  baseInput.value=cfg.base_url||'';
+  row('Endpoint URL (base URL)', baseInput);
+  const keyInput=textEl('input',null,'');
+  keyInput.setAttribute('type','password');
+  keyInput.setAttribute('class','settings-input');
+  keyInput.setAttribute('placeholder','your API key (optional)');
+  row('API key', keyInput);
+  // Model selection: a dropdown populated from the endpoint's /v1/models list
+  // (fetched server-side with the API key). This replaces the manual model-name
+  // text field so the user picks a model the endpoint actually exposes.
+  const modelSelect=el('select',['class','settings-input']);
+  modelSelect.appendChild(el('option',['value',''],'— Select a model —'));
+  if(cfg.model){
+    modelSelect.appendChild(el('option',['value',cfg.model],cfg.model));
+    modelSelect.value=cfg.model;
+  }
+  const populateModels=(models)=>{
+    while(modelSelect.firstChild) modelSelect.removeChild(modelSelect.firstChild);
+    modelSelect.appendChild(el('option',['value',''],'— Select a model —'));
+    (models||[]).forEach(m=>modelSelect.appendChild(el('option',['value',m],m)));
+  };
+  const modelRow=el('div',['class','settings-row']);
+  modelRow.appendChild(textEl('label',['class','settings-label'],'Model'));
+  modelRow.appendChild(modelSelect);
+  const fetchBtn=el('button',['class','act'],'Fetch models');
+  modelRow.appendChild(fetchBtn);
+  panel.appendChild(modelRow);
+  const useModelInput=textEl('input',null,'');
+  useModelInput.setAttribute('type','checkbox');
+  useModelInput.checked=!!cfg.use_model;
+  row('Use local model for explanations', useModelInput);
+  const actions=el('div',['class','settings-actions']);
+  const testBtn=el('button',['class','act'],'Test connection');
+  const saveBtn=el('button',['class','act ok'],'Save settings');
+  actions.appendChild(testBtn);
+  actions.appendChild(saveBtn);
+  panel.appendChild(actions);
+  const statusEl=textEl('div',['class','note'],'');
+  panel.appendChild(statusEl);
+  testBtn.addEventListener('click',()=>{
+    // A cold-starting model can take a long time to answer its first request.
+    // Show a "starting / waiting" status while the test runs (up to the
+    // server's configurable timeout) and keep the UI responsive — the request
+    // is async, so the page stays interactive the whole time.
+    testBtn.disabled=true;
+    statusEl.textContent='Starting model / waiting for response…';
+    post('/model/test',{
+      base_url:baseInput.value.trim(),
+      model:modelSelect.value,
+      api_key:keyInput.value
+    })
+      .then(r=>{
+        testBtn.disabled=false;
+        statusEl.textContent=r.connected
+          ? 'connection OK: '+r.message
+            +((modelConfig&&modelConfig.model_active)
+               ? ' — model answers active'
+               : ' — model answers are NOT active yet: click Save settings')
+          : 'connection failed: '+r.message;
+      })
+      .catch(e=>{ testBtn.disabled=false; statusEl.textContent='test failed: '+e.message; });
+  });
+  fetchBtn.addEventListener('click',()=>{
+    fetchBtn.disabled=true;
+    fetchBtn.textContent='fetching…';
+    post('/models',{
+      base_url:baseInput.value.trim(),
+      api_key:keyInput.value
+    })
+      .then(r=>{
+        populateModels(r.models);
+        statusEl.textContent=r.message;
+        fetchBtn.disabled=false;
+        fetchBtn.textContent='Fetch models';
+      })
+      .catch(e=>{
+        statusEl.textContent='fetch failed: '+e.message;
+        fetchBtn.disabled=false;
+        fetchBtn.textContent='Fetch models';
+      });
+  });
+  saveBtn.addEventListener('click',()=>{
+    statusEl.textContent='saving…';
+    post('/settings',{
+      base_url:baseInput.value.trim(),
+      model:modelSelect.value,
+      api_key:keyInput.value,
+      use_model:useModelInput.checked
+    })
+      .then(cfg2=>{
+        modelConfig=cfg2;
+        renderAgent();
+        baseInput.value=cfg2.base_url||'';
+        // Ensure the saved model is present in the dropdown (it may not be in
+        // the most recent fetch list), then select it.
+        const hasOption=[...modelSelect.options].some(o=>o.value===cfg2.model);
+        if(cfg2.model && !hasOption){
+          modelSelect.appendChild(el('option',['value',cfg2.model],cfg2.model));
+        }
+        modelSelect.value=cfg2.model||'';
+        useModelInput.checked=cfg2.use_model;
+        keyInput.value='';
+        statusEl.textContent='settings saved. Model active: '+(cfg2.model_active?'yes':'no');
+        // The Q&A tab note reflects the active state; refresh it now so the
+        // user never sees a stale "model turned off" note right after saving.
+        updateChatStatus();
+      })
+      .catch(e=>{ statusEl.textContent='save failed: '+e.message; });
+  });
+}
+
+function renderAgent(){
+  const panel=document.getElementById('agent-panel'); panel.innerHTML='';
+  panel.appendChild(textEl('h2',null,'Agent'));
+  const modelNote=modelNoteText();
+  if(modelNote) panel.appendChild(textEl('div',['class','note'],modelNote));
+  if(agentReport){
+    const ar=agentReport;
+    const narrDiv=el('div',['class','narrative']);
+    narrDiv.innerHTML=ar.narrative ? renderMarkdown(ar.narrative) : '(no narrative)';
+    panel.appendChild(narrDiv);
+    if(ar.evidence&&Array.isArray(ar.evidence.steps)){
+      const ul=el('ul',['class','evidence']);
+      ar.evidence.steps.forEach(s=>{
+        const li=el('li',null);
+        const tool=textEl('span',['class','tool'],s.tool||'?');
+        li.appendChild(tool);
+        li.appendChild(textEl('span',null,' — '+s.note));
+        ul.appendChild(li);
+      });
+      panel.appendChild(ul);
+    }
+    panel.appendChild(textEl('div',['class','note'],
+      'turns used: '+(ar.turns_used||0)+' / '+(ar.max_turns||0)+
+      ' · source: '+(ar.used_llm?'local model':'deterministic (no model)')));
+    panel.appendChild(textEl('div',['class','note'],
+      'The agent restates only scanner-grounded facts; it is not authoritative.'));
+  } else {
+    if(session && session.has_scan){
+      const btn=el('button',['class','act'],'Analyze with agent');
+      btn.addEventListener('click',()=>{
+        btn.disabled=true;
+        post('/analyze',{})
+          .then(res=>{
+            agentReport=res;
+            renderAgent();
+            showNextAction('Review the remediation plan in the Remediation tab, then approve and apply changes.');
+          })
+          .catch(e=>{ btn.disabled=false;
+            panel.appendChild(textEl('div',['class','note error'],'analyze failed: '+e.message)); });
+      });
+      panel.appendChild(btn);
+      panel.appendChild(textEl('div',['class','note'],
+        'Runs the bounded decision-tree investigation over this scan (deterministic, no model).'));
+    } else {
+      panel.appendChild(textEl('div',['class','note'],
+        'Run a scan in this session to use the agent. '));
+      panel.appendChild(textEl('div',['class','note'],
+        '(the agent works on a live scan, not a served report file).'));
+    }
+  }
+}
+
+function renderSession(){
+  const statusEl=document.getElementById('session-status');
+  const exportBtn=document.getElementById('export-btn');
+  if(!session){
+    statusEl.textContent='No project uploaded yet.';
+    document.getElementById('scan-btn').disabled=true;
+    if(exportBtn) exportBtn.disabled=true;
+    return;
+  }
+  const s=session;
+  const parts=[];
+  if(s.has_lockfile) parts.push('lockfile: uploaded');
+  if(s.requirements_name) parts.push('scan input: '+s.requirements_name);
+  if(s.has_manifest) parts.push('manifest: uploaded');
+  if(s.has_scan) parts.push('scanned');
+  if(s.has_agent) parts.push('analyzed');
+  statusEl.textContent=parts.length?parts.join(' · '):'No project uploaded yet.';
+  // Scanning is available for lockfile / requirements / (resolvable)
+  // pyproject uploads; fall back to has_lockfile for old snapshots.
+  const canScan=(s.scan_available==null)?s.has_lockfile:s.scan_available;
+  document.getElementById('scan-btn').disabled=!canScan;
+  // Feature 2: the export action needs a working copy with a scan (the
+  // remediated project is only meaningful once the session has scanned).
+  if(exportBtn) exportBtn.disabled=!s.has_scan;
+}
+
+// Show a "next action" banner (hidden when empty) so the user always knows
+// what to do after each step.
+function showNextAction(msg){
+  const na=document.getElementById('next-action');
+  if(!na) return;
+  if(!msg){ na.style.display='none'; return; }
+  na.textContent='Next: '+msg;
+  na.style.display='block';
+}
+
+// Refresh the session snapshot from the server so the UI reflects the current
+// step (has_lockfile / has_manifest / has_scan / has_agent).
+async function refreshSession(){
+  try{
+    const r=await fetch('/snapshot',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});
+    if(r.ok) session=await r.json();
+  }catch(e){ /* keep the last known session */ }
+}
+
+// Poll /progress every 800 ms and show the server's current step label in the
+// given status element. Returns a function that stops the polling. The stop
+// flag is checked in the response handler so an in-flight poll can never
+// overwrite a final message (e.g. an error) shown after stopping.
+function startProgressPoll(statusEl){
+  let stopped=false;
+  const poll=setInterval(()=>{
+    if(stopped) return;
+    fetch('/progress').then(r=>{ if(r.ok) return r.json(); return null; })
+      .then(j=>{ if(!stopped && j && j.progress) statusEl.textContent=j.progress; })
+      .catch(()=>{});
+  }, 800);
+  return ()=>{ stopped=true; clearInterval(poll); };
+}
+
+// ---- HTTP helpers ----
+function post(path, body){
+  return fetch(path, {
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body: body==null?undefined:JSON.stringify(body),
+  }).then(r=>{
+    if(!r.ok){
+      return r.json().then(j=>{ throw new Error((j&&j.error)||('status '+r.status)); })
+        .catch(()=>{ throw new Error('status '+r.status); });
+    }
+    return r.json();
+  });
+}
+
+function fileToB64(file){
+  return new Promise((resolve,reject)=>{
+    const reader=new FileReader();
+    reader.onload=e=>{
+      const bytes=new Uint8Array(e.target.result);
+      let bin='';
+      const chunk=0x2000;
+      for(let i=0;i<bytes.length;i+=chunk){
+        bin+=String.fromCharCode.apply(null, bytes.subarray(i,i+chunk));
+      }
+      resolve(btoa(bin));
+    };
+    reader.onerror=reject;
+    reader.readAsArrayBuffer(file);
+  });
+}
+
+// Remove the status notes from a previous upload. Each upload replaces the
+// session's scan input, so notes about an earlier upload are stale.
+function clearUploadNotes(){
+  document.querySelectorAll('.upload-note').forEach(p=>p.remove());
+}
+
+async function uploadZip(){
+  const file=document.getElementById('zip-file').files[0];
+  const statusEl=document.getElementById('upload-status');
+  if(!file){ statusEl.textContent='select a project ZIP first.'; return; }
+  statusEl.textContent='uploading project…';
+  clearUploadNotes();
+  try{
+    const zip_b64=await fileToB64(file);
+    const res=await post('/upload',{zip_b64:zip_b64, zip_name:file.name});
+    statusEl.textContent='uploaded '+res.zip_name;
+    if(res.scan_input){
+      statusEl.textContent+=' — scan input: '+res.scan_input;
+    }
+    if(res.missing&&res.missing.length){
+      statusEl.textContent+=' — missing: '+res.missing.join(', ');
+    }
+    let noteAnchor=statusEl;
+    (res.notes||[]).forEach(n=>{
+      const p=document.createElement('p');
+      p.className='note upload-note';
+      p.textContent=n;
+      noteAnchor.parentNode.insertBefore(p, noteAnchor.nextSibling);
+      noteAnchor=p;
+    });
+    await refreshSession();
+    // A different upload is a fresh session: the server clears the scan
+    // state, so never keep showing the previous project's report/analysis.
+    if(session && !session.has_scan){ report=null; agentReport=null; }
+    render();
+    document.getElementById('scan-btn').disabled=!res.scan_available;
+    if(res.scan_available){
+      showNextAction('Run the scan to collect findings.'
+        +(res.remediation_available?'':' Remediation is unavailable for this upload — see the notes above.'));
+    } else {
+      showNextAction('Add a dependency declaration (uv.lock, a pinned requirements.txt, or pyproject.toml) and re-upload to scan.');
+    }
+  }catch(e){
+    statusEl.textContent='upload failed: '+e.message;
+  }
+}
+
+async function uploadAndSave(){
+  const lf=document.getElementById('lockfile-file').files[0];
+  const mf=document.getElementById('manifest-file').files[0];
+  const statusEl=document.getElementById('upload-status');
+  if(!lf){ statusEl.textContent='select a lockfile first.'; return; }
+  statusEl.textContent='uploading…';
+  clearUploadNotes();
+  try{
+    const lockfile_b64 = lf ? await fileToB64(lf) : null;
+    const manifest_b64 = mf ? await fileToB64(mf) : null;
+    const res=await post('/upload',{
+      lockfile_name: lf?lf.name:null,
+      lockfile_b64: lockfile_b64,
+      manifest_name: mf?mf.name:null,
+      manifest_b64: manifest_b64,
+    });
+    statusEl.textContent='uploaded '+ (res.lockfile_name||'lockfile') + (res.manifest_name?' + '+res.manifest_name:'');
+    await refreshSession();
+    // A different upload is a fresh session: never keep showing the previous
+    // project's report/analysis once the server cleared the scan state.
+    if(session && !session.has_scan){ report=null; agentReport=null; }
+    render();
+    document.getElementById('scan-btn').disabled=false;
+    if(res.manifest_name){
+      showNextAction('Run the scan to collect findings.');
+    } else {
+      showNextAction('Run the scan to collect findings. (No manifest: applying remediation needs a manifest — add one via this advanced path.)');
+    }
+  }catch(e){
+    statusEl.textContent='upload failed: '+e.message;
+  }
+}
+
+document.getElementById('upload-btn').addEventListener('click', uploadZip);
+document.getElementById('upload-advanced-btn').addEventListener('click', uploadAndSave);
+
+// Feature 2: export the UPDATED working copy as a separate project archive.
+// The original upload is never modified. In the desktop app the native Save
+// As dialog chooses the destination (window.pywebview.api.save_project); in a
+// plain browser the archive is handed to the browser's download, so the user
+// still chooses where it lands. RECON-DG temp files, scan reports, caches and
+// virtual environments are excluded server-side.
+async function exportProject(){
+  const btn=document.getElementById('export-btn');
+  const statusEl=document.getElementById('upload-status');
+  btn.disabled=true;
+  statusEl.classList.remove('error');
+  statusEl.textContent='exporting the updated working copy…';
+  try{
+    const res=await post('/export',{});
+    const api=(window.pywebview && window.pywebview.api &&
+               typeof window.pywebview.api.save_project==='function')
+      ? window.pywebview.api : null;
+    if(api){
+      // Desktop shell: native Save As dialog (the user picks the location).
+      const r=await api.save_project(res.zip_b64, res.filename);
+      if(r && r.saved){
+        statusEl.textContent='exported '+res.files+' file(s) to '+r.saved+
+          '. The original upload is unchanged.';
+        showNextAction('Export the updated project, or reset for a new project.');
+      }else if(r && r.cancelled){
+        statusEl.textContent='export cancelled — nothing was saved.';
+      }else{
+        statusEl.textContent='export failed: '+((r && r.error)||'unknown error');
+      }
+    }else{
+      // Browser fallback: hand the ZIP to the browser's save dialog.
+      const bytes=Uint8Array.from(atob(res.zip_b64), c=>c.charCodeAt(0));
+      const blob=new Blob([bytes],{type:'application/zip'});
+      const url=URL.createObjectURL(blob);
+      const a=document.createElement('a');
+      a.href=url;
+      a.download=res.filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(()=>URL.revokeObjectURL(url), 10000);
+      statusEl.textContent='export ZIP ('+res.files+' file(s)) handed to your browser — '+
+        'choose where to save it. The original upload is unchanged.';
+      showNextAction('Export the updated project, or reset for a new project.');
+    }
+  }catch(e){
+    statusEl.classList.add('error');
+    statusEl.textContent='export failed: '+e.message;
+  }finally{
+    btn.disabled=false;
+  }
+}
+document.getElementById('export-btn').addEventListener('click', exportProject);
+document.getElementById('scan-btn').addEventListener('click', async function(){
+  const btn=this;
+  btn.disabled=true;
+  const statusEl=document.getElementById('upload-status');
+  statusEl.textContent='running scan…';
+  statusEl.classList.remove('error');
+  const stopPoll=startProgressPoll(statusEl);
+  try{
+    const res=await post('/scan',{});
+    report=res;
+    agentReport=null;
+    applied={};
+    verifyPending=false;
+    await refreshSession();
+    render();
+    statusEl.textContent='scan complete: '+(res.findings_count||0)+' findings.';
+    showNextAction('Analyze the findings with the agent.');
+  }catch(e){
+    stopPoll();
+    statusEl.classList.add('error');
+    statusEl.textContent='scan failed: '+e.message;
+  }finally{
+    stopPoll();
+    btn.disabled=false;
+  }
+});
+
+document.getElementById('reset') && document.getElementById('reset').addEventListener('click', async function(){
+  try{
+    await post('/reset',{});
+    report=null; agentReport=null; session=null; applied={};
+    verifyPending=false;
+    document.getElementById('session-status').textContent='Session cleared.';
+    document.getElementById('scan-btn').disabled=true;
+    document.getElementById('upload-status').textContent='';
+    clearUploadNotes();
+    showNextAction('');
+    // The session Q&A transcript belongs to the cleared session.
+    chatMessages.length=0; renderChat();
+    const ci=document.getElementById('chat-input'); if(ci) ci.value='';
+    const cs=document.getElementById('chat-status'); if(cs) cs.textContent='Ask about the current session.';
+    render();
+  }catch(e){
+    document.getElementById('upload-status').textContent='reset failed: '+e.message;
+  }
+});
+
+// ---- Session Q&A chat ----
+// Every answer is grounded in the session's real facts (the server assembles
+// them; the model may only restate them). No message is ever shown as a model
+// answer unless the server says used_llm is true for that response.
+const chatMessages=[];   // {role:'user'|'assistant', content, used_llm, model, error}
+function renderChat(){
+  const log=document.getElementById('chat-log');
+  if(!log) return;
+  log.innerHTML='';
+  if(!chatMessages.length){
+    const ph=document.createElement('div');
+    ph.className='placeholder';
+    ph.textContent="Ask about this session: what was scanned, the findings, "+
+      "the risk scores, the remediation plan, or the verification result. "+
+      "Answers are grounded in the session's real data only.";
+    log.appendChild(ph);
+    return;
+  }
+  for(const m of chatMessages){
+    const box=document.createElement('div');
+    box.className='msg '+m.role;
+    box.textContent=m.content;
+    if(m.role==='assistant'){
+      const src=document.createElement('div');
+      src.className='src';
+      if(m.error) src.textContent='model failed: '+m.error;
+      else if(m.used_llm) src.textContent='answered by model: '+(m.model||'endpoint');
+      else src.textContent='grounded session facts (no model answer)';
+      box.appendChild(src);
+    }
+    log.appendChild(box);
+  }
+  log.scrollTop=log.scrollHeight;
+}
+async function sendChat(){
+  const input=document.getElementById('chat-input');
+  const btn=document.getElementById('chat-send');
+  const status=document.getElementById('chat-status');
+  const text=(input.value||'').trim();
+  if(!text){ status.textContent='Type a question first.'; return; }
+  input.value='';
+  btn.disabled=true;
+  status.textContent='Asking…';
+  chatMessages.push({role:'user', content:text});
+  renderChat();
+  try{
+    const res=await post('/chat',{message:text});
+    chatMessages.push({role:'assistant', content:res.answer||'',
+      used_llm:!!res.used_llm, model:res.model||'', error:res.error||''});
+    status.textContent=res.used_llm
+      ? 'Answered by the model (grounded in session facts).'
+      : 'Answered from grounded session facts (no model answer).';
+  }catch(e){
+    chatMessages.push({role:'assistant',
+      content:'The question could not be answered: '+e.message, error:''});
+    status.textContent='chat failed: '+e.message;
+  }finally{
+    btn.disabled=false;
+    renderChat();
+    input.focus();
+  }
+}
+document.getElementById('chat-send') && document.getElementById('chat-send')
+  .addEventListener('click', sendChat);
+document.getElementById('chat-input') && document.getElementById('chat-input')
+  .addEventListener('keydown', e=>{ if(e.key==='Enter'){ e.preventDefault(); sendChat(); } });
+function updateChatStatus(){
+  const st=document.getElementById('chat-status');
+  if(!st) return;
+  if(modelConfig && modelConfig.model_active){
+    st.textContent='Model endpoint active — answers may be model-generated and grounded in session facts.';
+  }else{
+    st.textContent='No model answer — grounded session facts only (configure an endpoint in Settings).';
+  }
+}
+renderChat();
+updateChatStatus();
+
+// Give the startup fetches a timeout so a slow or not-yet-ready server shows a
+// visible error (and renders the UI) instead of leaving the page stuck on
+// "Loading report…" indefinitely.
+function fetchWithTimeout(url, opts, timeoutMs) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  return fetch(url, Object.assign({ signal: controller.signal }, opts))
+    .finally(() => clearTimeout(timer));
+}
+
+fetchWithTimeout('/report.json',{headers:{'Accept':'application/json'}}, 10000)
+  .then(r=>{if(!r.ok)throw new Error('status '+r.status);return r.json();})
+  .then(j=>{report=j; render();})
+  .catch(e=>{
+    const msg = (e && e.name === 'AbortError') ? 'request timed out' : (e ? e.message : 'unknown error');
+    document.getElementById('subtitle').innerHTML=
+      '<span class="error">Failed to load report: '+esc(msg)+'</span>';
+    document.getElementById('ai-note').innerHTML='';
+  });
+
+// Load session snapshot to enable/disable controls.
+fetchWithTimeout('/snapshot',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'}, 10000)
+  .then(r=>r.json()).then(j=>{session=j; render();})
+  .catch(()=>{ /* read-only server: no session */ });
+
+// Load model endpoint status so the Agent section can make the configuration
+// state (including a missing endpoint/key) visible instead of silently falling
+// back to deterministic text.
+fetchWithTimeout('/model', null, 10000)
+  .then(r=>{if(!r.ok)throw new Error('status '+r.status);return r.json();})
+  .then(j=>{modelConfig=j; renderAgent(); renderSettings(); updateChatStatus();})
+  .catch(()=>{ modelConfig=null; renderAgent(); renderSettings(); updateChatStatus(); });
+</script>
+</body>
+</html>
